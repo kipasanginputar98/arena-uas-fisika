@@ -15,14 +15,14 @@ function simScreen(id){const sim=SIMS[id];if(!sim){startMisi(id);return}stopGame
     :c.k==='btns'?`<div class="sbtns">${c.l?`<span class="sbl">${c.l}</span>`:''}${c.items.map(([a,l])=>`<button class="btn sm lite" data-act="${a}">${l}</button>`).join('')}</div>`
     :c.k==='input'?`<div class="sbtns"><span class="sbl">${c.l}</span><input class="sinp" id="in_${c.id}" inputmode="decimal" placeholder="${c.ph||''}"><button class="btn sm" data-act="${c.act}">Cek</button></div>`:'').join('');
   $('#app').innerHTML=`<div class="dark simw"><div class="topbar"><button class="btn sm lite" id="sx">← Lab</button><span class="pill">🧪 ${esc(sim.title)}</span><span class="pill">Skor <b id="ssc">0</b></span></div>
-  <div class="wbw"><div class="sbub"><div class="pf">${profSvg()}</div><div class="sbt" id="sbt"></div></div>
+  <div class="wbw"><div class="sbub"><div class="pf">${profSvg()}</div><div class="sbt" id="sbt"></div></div><div id="sq"></div>
   <div class="wb"><div class="stg"><div class="sst" id="sst"></div><div class="read" id="srd"></div></div>
   <div class="pnl">${sim.tools?`<h4>Alat & bahan</h4><p class="hint2">Seret ke meja kerja, atau ketuk alat lalu ketuk tempatnya. Ketuk benda di meja untuk mengambilnya kembali.</p><div class="tray" id="stray">${sim.tools.map(t=>`<button class="tool" data-tool="${t.id}">${t.ic||''} ${t.n}</button>`).join('')}</div>`:''}
   ${ctl?`<h4>Kontrol</h4><div class="ctl" id="sctl">${ctl}</div>`:''}
   <h4>Langkah praktikum</h4><ol class="chk2" id="schk"></ol>
-  <div class="row" style="margin-top:12px"><button class="btn" id="snext" disabled>Lanjut ke kuis misi →</button><button class="lnk" id="sskip" style="color:#aab4dc">Lewati praktikum</button></div></div></div></div></div>`;
+  <div class="row" style="margin-top:12px"><button class="btn" id="snext" disabled>Kerjakan soal meja →</button></div><p class="hint2" id="snote">Soal meja terbuka setelah semua langkah praktikum selesai. Jawabannya harus kamu ukur dengan alat di meja ini.</p></div></div></div></div>`;
   scrollTo(0,0);
-  $('#sx').onclick=()=>{simStop();labMap()};$('#sskip').onclick=()=>{simStop();startMisi(id)};$('#snext').onclick=()=>{const L=labS();L.prak=L.prak||{};L.prak[id]=Math.max(L.prak[id]||0,S.score);L.plast=L.plast||{};L.plast[id]=S.score;P.xp+=S.score;save();simStop();startMisi(id)};
+  $('#sx').onclick=()=>{simStop();labMap()};$('#snext').onclick=()=>{$('#snext').hidden=true;$('#snote').hidden=true;S.quiz={i:0,res:[],tries:0,pts:0,done:false};sqRender();say('<b>Saatnya soal meja!</b> Tiap soal harus kamu jawab dengan mengukur langsung di alat ini. Salah sekali masih boleh ukur ulang dan coba lagi.');$('#sq').scrollIntoView({behavior:'smooth',block:'start'})};
   document.querySelectorAll('[data-sl]').forEach(r=>r.addEventListener('input',()=>{S[r.dataset.sl]=+r.value;simUpdate()}));
   const pn=$('.pnl');pn.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){sim.act(S,a.dataset.act);simUpdate()}});
   const tray=$('#stray');if(tray)tray.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tool]');if(!b)return;e.preventDefault();S.hold=true;const tool=b.dataset.tool;const gh=b.cloneNode(true);gh.classList.add('ghost');document.body.appendChild(gh);let moved=false;const x0=e.clientX,y0=e.clientY;
@@ -46,8 +46,30 @@ function simUpdate(){if(!SIM)return;const {sim,S}=SIM;
   if(adv)toast('Langkah praktikum selesai +20');simRender()}
 function simRender(){const {sim,S}=SIM;$('#sst').innerHTML=sim.view(S);$('#srd').innerHTML=sim.read(S).map(([k,v,c])=>`<div class="${c||''}"><span>${k}</span><b>${v}</b></div>`).join('');
   $('#schk').innerHTML=sim.steps.map((s,i)=>`<li class="${i<S.step?'ok':i===S.step?'cur':''}">${s.t}</li>`).join('');$('#ssc').textContent=S.score;
-  $('#snext').disabled=S.step<sim.steps.length;
+  $('#snext').disabled=S.step<sim.steps.length||!SIMQ[S.id];
   (sim.controls||[]).forEach(c=>{if(c.k!=='slider')return;const r=document.querySelector(`[data-sl="${c.id}"]`);if(r&&+r.value!==S[c.id])r.value=S[c.id];const v=$('#v_'+c.id);if(v)v.textContent=c.fmt?c.fmt(S[c.id]):S[c.id]})}
 function simFail(fl){const {sim,S}=SIM;const st=$('#sst');st.classList.add('boom');setTimeout(()=>st.classList.remove('boom'),700);
   const d=document.createElement('div');d.className='sfail';d.innerHTML=`<div class="smoke">${Array.from({length:9},(_,i)=>`<i style="left:${10+i*9}%;animation-delay:${(i%4)*0.25}s"></i>`).join('')}</div><div class="box" role="alertdialog" aria-modal="true"><div style="font-size:42px">${fl.ic||'💥'}</div><h3>${fl.t}</h3><p>${fl.ex}</p><p style="font-size:13px;opacity:.75">Skor −10. Perbaiki susunanmu lalu coba lagi.</p><button class="btn" id="sfx">Perbaiki & coba lagi</button></div>`;
   document.body.appendChild(d);d.querySelector('#sfx').onclick=()=>{d.remove();sim.recover(S);S.failed=false;simUpdate()};d.querySelector('#sfx').focus()}
+
+// ---- soal meja (dijawab sambil memakai alat) ----
+function sqRender(){const {S}=SIM;const Q=SIMQ[S.id],z=S.quiz,q=Q[z.i];
+  const ans=q.o?`<div class="sqo">${q.o.map((o,i)=>`<button class="btn lite sm" data-sqo="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`
+    :`<div class="sbtns"><input class="sinp" id="sqin" inputmode="decimal" placeholder="angka${q.u?' ('+q.u+')':''}" aria-label="Jawaban"><span class="sbl">${q.u||''}</span><button class="btn sm" id="sqcek">Cek</button></div>`;
+  $('#sq').innerHTML=`<div class="sqc"><div class="sqh"><span>🧪 Soal meja ${z.i+1}/${Q.length}</span><span>Poin soal: <b>${z.pts}</b></span></div><p class="sqq">${q.q}</p>
+  <details class="sqhow"><summary>🔧 Cara mencari jawabannya dengan alat</summary><p>${q.how}</p></details>${ans}<div id="sqfb" aria-live="polite"></div></div>`;
+  document.querySelectorAll('[data-sqo]').forEach(b=>b.onclick=()=>sqAns(+b.dataset.sqo));
+  const c=$('#sqcek');if(c){c.onclick=()=>sqAns(parseNum($('#sqin').value));$('#sqin').onkeydown=e=>{if(e.key==='Enter')c.click()}}}
+function sqAns(v){const {S}=SIM;const z=S.quiz,q=SIMQ[S.id][z.i];if(z.lock)return;
+  if(!q.o&&!isFinite(v)){toast('Ketik angka dulu, misalnya 0,68 atau 8,7e-5');return}
+  const ok=q.o?v===q.a:Math.abs(v-q.n)<=(q.abs!=null?q.abs:(q.tol||.03)*Math.abs(q.n));
+  const fb=$('#sqfb');const right=q.o?String.fromCharCode(65+q.a)+'. '+q.o[q.a]:f2(q.n,q.n<.01||q.n>=1e4?0:3).replace(/,?0+$/,'')+(q.u?' '+q.u:'');
+  const rightTxt=q.o?right:(Math.abs(q.n)<.01||Math.abs(q.n)>=1e5?sci(q.n,3):right)+(Math.abs(q.n)<.01||Math.abs(q.n)>=1e5?(q.u?' '+q.u:''):'');
+  if(!ok&&z.tries===0){z.tries=1;if(q.o)document.querySelector(`[data-sqo="${v}"]`).disabled=true;fb.innerHTML=`<div class="sqfb no"><b>Belum tepat.</b> Ukur lagi dengan alatnya (buka "Cara mencari"), lalu coba sekali lagi.</div>`;return}
+  const f=ok?(z.tries?0.5:1):0;const p=ok?(z.tries?5:10):0;z.pts+=p;z.res.push({id:'m'+S.id+'_'+z.i,f});z.lock=true;
+  document.querySelectorAll('[data-sqo]').forEach(b=>{b.disabled=true;if(+b.dataset.sqo===q.a)b.classList.add('sqok')});
+  const last=z.i>=SIMQ[S.id].length-1;
+  fb.innerHTML=`<div class="sqfb ${ok?'ok':'no'}"><b>${ok?(z.tries?'Benar di percobaan kedua (+5).':'Tepat! (+10)'):'Belum tepat. Jawabannya: '+rightTxt}</b><br>${q.ex}</div><div class="row" style="margin-top:10px"><button class="btn" id="sqnx">${last?'Selesai: lihat laporan misi →':'Soal berikutnya →'}</button></div>`;
+  $('#sqnx').onclick=()=>{z.lock=false;z.tries=0;if(last)sqFinish();else{z.i++;sqRender();$('#sq').scrollIntoView({behavior:'smooth',block:'start'})}};$('#sqnx').focus()}
+function sqFinish(){const {S}=SIM;const id=S.id,z=S.quiz;const L=labS();L.prak=L.prak||{};L.prak[id]=Math.max(L.prak[id]||0,S.score);L.plast=L.plast||{};L.plast[id]=S.score;P.xp+=S.score;save();simStop();
+  G={mode:'misi',topics:[id],qs:[],i:0,score:z.pts,streak:0,maxStreak:0,lives:99,ans:[],res:z.res,hint:false,done:true,t0:Date.now(),requeued:new Set(),steps:z.res.length,first:{},simq:true};labReport()}
