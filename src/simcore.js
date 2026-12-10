@@ -57,7 +57,7 @@ function sqRender(){const {S}=SIM;const Q=SIMQ[S.id],z=S.quiz,q=Q[z.i];
   const ans=q.o?`<div class="sqo">${q.o.map((o,i)=>`<button class="btn lite sm" data-sqo="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`
     :`<div class="sbtns"><input class="sinp" id="sqin" inputmode="decimal" placeholder="angka${q.u?' ('+q.u+')':''}" aria-label="Jawaban"><span class="sbl">${q.u||''}</span><button class="btn sm" id="sqcek">Cek</button></div>`;
   $('#sq').innerHTML=`<div class="sqc"><div class="sqh"><span>🧪 Soal meja ${z.i+1}/${Q.length}</span><span>Poin soal: <b>${z.pts}</b></span></div><p class="sqq">${q.q}</p>
-  <details class="sqhow"><summary>🔧 Cara mencari jawabannya dengan alat</summary><p>${q.how}</p></details>${ans}<div id="sqfb" aria-live="polite"></div></div>`;
+  ${q.f?`<div class="sqf"><b>📐 Rumus</b><div>${q.f}</div></div>`:''}<details class="sqhow"><summary>🔧 Cara mencari jawabannya dengan alat</summary><p>${q.how}</p></details>${ans}<div id="sqfb" aria-live="polite"></div></div>`;
   document.querySelectorAll('[data-sqo]').forEach(b=>b.onclick=()=>sqAns(+b.dataset.sqo));
   const c=$('#sqcek');if(c){c.onclick=()=>sqAns(parseNum($('#sqin').value));$('#sqin').onkeydown=e=>{if(e.key==='Enter')c.click()}}}
 function sqAns(v){const {S}=SIM;const z=S.quiz,q=SIMQ[S.id][z.i];if(z.lock)return;
@@ -69,7 +69,7 @@ function sqAns(v){const {S}=SIM;const z=S.quiz,q=SIMQ[S.id][z.i];if(z.lock)retur
   const f=ok?(z.tries?0.5:1):0;const p=ok?(z.tries?5:10):0;z.pts+=p;z.res.push({id:'m'+S.id+'_'+z.i,f});z.lock=true;
   document.querySelectorAll('[data-sqo]').forEach(b=>{b.disabled=true;if(+b.dataset.sqo===q.a)b.classList.add('sqok')});
   const last=z.i>=SIMQ[S.id].length-1;
-  fb.innerHTML=`<div class="sqfb ${ok?'ok':'no'}"><b>${ok?(z.tries?'Benar di percobaan kedua (+5).':'Tepat! (+10)'):'Belum tepat. Jawabannya: '+rightTxt}</b><br>${q.ex}</div><div class="row" style="margin-top:10px"><button class="btn" id="sqnx">${last?'Selesai: lihat laporan misi →':'Soal berikutnya →'}</button></div>`;
+  fb.innerHTML=`<div class="sqfb ${ok?'ok':'no'}"><b>${ok?(z.tries?'Benar di percobaan kedua (+5).':'Tepat! (+10)'):'Belum tepat. Jawabannya: '+rightTxt}</b></div><div class="sqpb"><h5>📘 Pembahasan</h5><p><b>Konsep.</b> ${q.c||''}</p>${q.f?`<p><b>Rumus.</b><br>${q.f}</p>`:''}<p><b>Di alat.</b> ${q.how}</p><p><b>${q.n!=null?'Penyelesaian':'Jawaban'}.</b> ${q.ex}</p></div><div class="row" style="margin-top:10px"><button class="btn" id="sqnx">${last?'Selesai: lihat laporan misi →':'Soal berikutnya →'}</button></div>`;
   $('#sqnx').onclick=()=>{z.lock=false;z.tries=0;if(last)sqFinish();else{z.i++;sqRender();$('#sq').scrollIntoView({behavior:'smooth',block:'start'})}};$('#sqnx').focus()}
 function sqFinish(){const {S}=SIM;const id=S.id,z=S.quiz;const L=labS();L.prak=L.prak||{};L.prak[id]=Math.max(L.prak[id]||0,S.score);L.plast=L.plast||{};L.plast[id]=S.score;P.xp+=S.score;save();simStop();
   G={mode:'misi',topics:[id],qs:[],i:0,score:z.pts,streak:0,maxStreak:0,lives:99,ans:[],res:z.res,hint:false,done:true,t0:Date.now(),requeued:new Set(),steps:z.res.length,first:{},simq:true};labReport()}
