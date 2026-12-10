@@ -204,6 +204,40 @@ textarea.inp{min-height:130px;resize:vertical}
 @media(max-width:760px){.benches{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.gcards{grid-template-columns:minmax(0,1fr)}.gcard{min-height:130px}.gcard svg{width:96px;height:96px}.benches{grid-template-columns:repeat(2,minmax(0,1fr))}.vn .pf{flex-basis:64px}.vn .pf svg{width:64px;height:74px}.lab{padding:14px}}
 @media(prefers-reduced-motion:reduce){.bench.open,.me.walk svg{animation:none}.me{transition:none}}
+/* praktikum */
+.wbw{padding:0 max(3vw,10px) 30px;max-width:1200px;margin:0 auto}
+.sbub{display:flex;gap:10px;align-items:flex-start;background:#fbf7ec;color:#1d2340;border-radius:16px;padding:10px 14px;border:2px solid #1d2340;margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.sbub .pf svg{width:52px;height:60px}.sbt{font-size:15px;line-height:1.5;flex:1}
+.wb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.stg{background:#cfd8ea;border-radius:18px;padding:10px;box-shadow:inset 0 -10px 0 #aab6cf,0 6px 0 rgba(0,0,0,.3);border:3px solid #8b97b5}
+.sst{background:#f4f6fb;border-radius:12px;overflow:hidden;touch-action:manipulation}.sst.boom{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.ssvg{display:block;width:100%;height:auto;font-family:Inter,sans-serif;font-size:13px;color:#1d2340}
+.ssvg text:not([fill]){fill:#1d2340}.ssvg .ax line{stroke:#55607a;stroke-width:1.5}.ssvg .ax text{font-size:12px;fill:#55607a}
+.ssvg [data-slot],.ssvg [data-act]{cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.read div{background:#0f1a14;border:2px solid #2b3a32;border-radius:10px;padding:6px 10px;color:#7dffb0;font-family:ui-monospace,Menlo,monospace}
+.read div span{display:block;font:600 11px Inter;color:#9fb8aa}.read div b{font-size:16px}
+.read div.warn b{color:#ffd166}.read div.bad b{color:#ff7d93}
+.pnl{background:#141b44;border:1px solid #33408a;border-radius:18px;padding:14px}
+.pnl h4{margin:14px 0 8px;font:700 15px Sora}.pnl h4:first-child{margin-top:0}
+.hint2{font-size:12px;opacity:.75;margin:-4px 0 8px}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tool{touch-action:none;user-select:none;border:2px solid #4a58a8;background:#222c66;color:#fff;border-radius:12px;padding:8px 12px;min-height:44px;font-weight:600;font-size:14px;cursor:grab}
+.tool.on{border-color:#ffd166;background:#3a3470}
+.tool.ghost{position:fixed;z-index:99;pointer-events:none;opacity:.9;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ctl{display:grid;gap:10px}.sl{display:grid;gap:4px;font-size:14px}.sl span{display:flex;justify-content:space-between;gap:8px}.sl b{color:#ffd166;font-family:ui-monospace,monospace}
+.sl input{width:100%;accent-color:#ffd166;min-height:32px}
+.sbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sbl{font-size:13px;opacity:.85;width:100%}
+.sinp{min-height:40px;border-radius:10px;border:1px solid #4a58a8;background:#0d1230;color:#fff;padding:6px 10px;width:110px}
+.chk2{margin:0;padding-left:22px;display:grid;gap:6px;font-size:14px}
+.chk2 li{opacity:.6}.chk2 li.cur{opacity:1;font-weight:600;color:#ffd166}.chk2 li.ok{opacity:.9;color:#7dffc4}.chk2 li.ok::marker{content:"✓ "}
+.sfail{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,5,5,.55);padding:16px}
+.sfail .box{position:relative;z-index:2;background:#2a1020;border:2px solid #ff4f6d;border-radius:18px;max-width:480px;width:100%;padding:20px;text-align:center;color:#fff;animation:pop .3s}
+.smoke{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.smoke i{position:absolute;bottom:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(150,150,150,.75),rgba(90,90,90,0) 70%);animation:puff 2.4s ease-out infinite}
+@keyframes puff{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-75vh) scale(2.2);opacity:0}}
+@media(max-width:860px){.wb{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>

@@ -204,6 +204,40 @@ textarea.inp{min-height:130px;resize:vertical}
 @media(max-width:760px){.benches{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.gcards{grid-template-columns:minmax(0,1fr)}.gcard{min-height:130px}.gcard svg{width:96px;height:96px}.benches{grid-template-columns:repeat(2,minmax(0,1fr))}.vn .pf{flex-basis:64px}.vn .pf svg{width:64px;height:74px}.lab{padding:14px}}
 @media(prefers-reduced-motion:reduce){.bench.open,.me.walk svg{animation:none}.me{transition:none}}
+/* praktikum */
+.wbw{padding:0 max(3vw,10px) 30px;max-width:1200px;margin:0 auto}
+.sbub{display:flex;gap:10px;align-items:flex-start;background:#fbf7ec;color:#1d2340;border-radius:16px;padding:10px 14px;border:2px solid #1d2340;margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.sbub .pf svg{width:52px;height:60px}.sbt{font-size:15px;line-height:1.5;flex:1}
+.wb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.stg{background:#cfd8ea;border-radius:18px;padding:10px;box-shadow:inset 0 -10px 0 #aab6cf,0 6px 0 rgba(0,0,0,.3);border:3px solid #8b97b5}
+.sst{background:#f4f6fb;border-radius:12px;overflow:hidden;touch-action:manipulation}.sst.boom{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.ssvg{display:block;width:100%;height:auto;font-family:Inter,sans-serif;font-size:13px;color:#1d2340}
+.ssvg text:not([fill]){fill:#1d2340}.ssvg .ax line{stroke:#55607a;stroke-width:1.5}.ssvg .ax text{font-size:12px;fill:#55607a}
+.ssvg [data-slot],.ssvg [data-act]{cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.read div{background:#0f1a14;border:2px solid #2b3a32;border-radius:10px;padding:6px 10px;color:#7dffb0;font-family:ui-monospace,Menlo,monospace}
+.read div span{display:block;font:600 11px Inter;color:#9fb8aa}.read div b{font-size:16px}
+.read div.warn b{color:#ffd166}.read div.bad b{color:#ff7d93}
+.pnl{background:#141b44;border:1px solid #33408a;border-radius:18px;padding:14px}
+.pnl h4{margin:14px 0 8px;font:700 15px Sora}.pnl h4:first-child{margin-top:0}
+.hint2{font-size:12px;opacity:.75;margin:-4px 0 8px}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tool{touch-action:none;user-select:none;border:2px solid #4a58a8;background:#222c66;color:#fff;border-radius:12px;padding:8px 12px;min-height:44px;font-weight:600;font-size:14px;cursor:grab}
+.tool.on{border-color:#ffd166;background:#3a3470}
+.tool.ghost{position:fixed;z-index:99;pointer-events:none;opacity:.9;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ctl{display:grid;gap:10px}.sl{display:grid;gap:4px;font-size:14px}.sl span{display:flex;justify-content:space-between;gap:8px}.sl b{color:#ffd166;font-family:ui-monospace,monospace}
+.sl input{width:100%;accent-color:#ffd166;min-height:32px}
+.sbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sbl{font-size:13px;opacity:.85;width:100%}
+.sinp{min-height:40px;border-radius:10px;border:1px solid #4a58a8;background:#0d1230;color:#fff;padding:6px 10px;width:110px}
+.chk2{margin:0;padding-left:22px;display:grid;gap:6px;font-size:14px}
+.chk2 li{opacity:.6}.chk2 li.cur{opacity:1;font-weight:600;color:#ffd166}.chk2 li.ok{opacity:.9;color:#7dffc4}.chk2 li.ok::marker{content:"✓ "}
+.sfail{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,5,5,.55);padding:16px}
+.sfail .box{position:relative;z-index:2;background:#2a1020;border:2px solid #ff4f6d;border-radius:18px;max-width:480px;width:100%;padding:20px;text-align:center;color:#fff;animation:pop .3s}
+.smoke{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.smoke i{position:absolute;bottom:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(150,150,150,.75),rgba(90,90,90,0) 70%);animation:puff 2.4s ease-out infinite}
+@keyframes puff{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-75vh) scale(2.2);opacity:0}}
+@media(max-width:860px){.wb{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -825,14 +859,14 @@ const MS=window.MISI||{};
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ');
 const labS=()=>P.lab||(P.lab={st:{},pos:0,all:false});
 const starsH=n=>`<span class="stars">${[1,2,3].map(i=>i<=n?'★':'<span class="off">★</span>').join('')}</span>`;
-function stopGames(){runStop();document.querySelectorAll('.vn,.rfb').forEach(e=>e.remove())}
+function stopGames(){runStop();if(typeof simStop==='function')simStop();document.querySelectorAll('.vn,.rfb').forEach(e=>e.remove())}
 // ---------- karakter ----------
 function meSvg(){return `<svg viewBox="0 0 60 78" aria-hidden="true"><ellipse cx="30" cy="75" rx="16" ry="3" fill="rgba(0,0,0,.3)"/><rect x="21" y="58" width="7" height="16" rx="3" fill="#2b3566"/><rect x="32" y="58" width="7" height="16" rx="3" fill="#2b3566"/><path d="M14 34q0-8 8-8h16q8 0 8 8v26H14z" fill="#fff"/><path d="M30 27v33" stroke="#d6dcef" stroke-width="2"/><path d="M24 27l6 8 6-8" fill="#5b8cff"/><rect x="44" y="40" width="6" height="12" rx="2" fill="#7dffc4" stroke="#1d2340" stroke-width="1.5"/><circle cx="30" cy="16" r="12" fill="#f2c6a0"/><path d="M18 14q2-12 12-12t12 12q-6-5-12-4t-12 4z" fill="#3a2a22"/><rect x="18" y="12" width="24" height="7" rx="3.5" fill="#36b8ff" opacity=".85"/><rect x="21" y="13" width="7" height="5" rx="2" fill="#bfeaff"/><rect x="32" y="13" width="7" height="5" rx="2" fill="#bfeaff"/><path d="M26 23q4 3 8 0" stroke="#7a4a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
 function profSvg(){return `<svg viewBox="0 0 96 110" aria-hidden="true"><path d="M14 110V84q0-16 16-16h36q16 0 16 16v26z" fill="#fff" stroke="#1d2340" stroke-width="2"/><path d="M40 68l8 14 8-14" fill="#ff4f6d"/><path d="M48 70v40" stroke="#d6dcef" stroke-width="2"/><circle cx="48" cy="40" r="24" fill="#f1c9a5" stroke="#1d2340" stroke-width="2"/><circle cx="24" cy="30" r="10" fill="#f4f4f4" stroke="#bbb"/><circle cx="72" cy="30" r="10" fill="#f4f4f4" stroke="#bbb"/><circle cx="30" cy="20" r="9" fill="#f4f4f4" stroke="#bbb"/><circle cx="66" cy="20" r="9" fill="#f4f4f4" stroke="#bbb"/><circle cx="39" cy="40" r="7" fill="#fff" stroke="#1d2340" stroke-width="2.5"/><circle cx="57" cy="40" r="7" fill="#fff" stroke="#1d2340" stroke-width="2.5"/><path d="M46 40h4" stroke="#1d2340" stroke-width="2.5"/><circle cx="39" cy="41" r="2.4" fill="#1d2340"/><circle cx="57" cy="41" r="2.4" fill="#1d2340"/><path d="M36 54q12-6 24 0q-12 4-24 0z" fill="#f4f4f4" stroke="#bbb"/></svg>`}
 // ---------- kartu game di menu ----------
 function gameCards(){const S=labS(),tot=Object.values(S.st).reduce((s,x)=>s+x,0);
   return `<h2>Main game</h2><p class="lede">Soalnya diambil dari bank soal yang sama, jadi semua progres ikut tercatat.</p><div class="gcards">
-  <button class="gcard gl" id="g-lab"><span class="badge">★ ${tot}/${TOP.length*3}</span>${meSvg()}<b>Misi Lab Fisika</b><span>Jadi asisten lab, kerjakan misi di 14 meja eksperimen, lalu baca laporan materinya.</span></button>
+  <button class="gcard gl" id="g-lab"><span class="badge">★ ${tot}/${TOP.length*3}</span>${meSvg()}<b>Misi Lab Fisika</b><span>Praktikum virtual ala Labster: rakit alat, atur variabel, amati simulasi, lalu kuis dan laporan materi.</span></button>
   <button class="gcard gr" id="g-run"><span class="badge">Rekor ${P.runBest||0}</span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 118 50 20h20l30 98z" fill="rgba(0,0,0,.22)"/><path d="M60 24v94" stroke="#fff" stroke-dasharray="8 8" stroke-width="3" opacity=".6"/><circle cx="60" cy="52" r="11" fill="#ffd166" stroke="#fff" stroke-width="3"/><text x="60" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#7a4a00">B</text></svg><b>Lari Elektron</b><span>Runner 3 jalur. Baca soal, pindah jalur, dan tabrak gerbang jawaban yang benar.</span></button></div><h2>Mode belajar</h2>`}
 function bindGameCards(){const a=$('#g-lab'),b=$('#g-run');if(a)a.onclick=labMap;if(b)b.onclick=runIntro}
 // ================= MISI LAB =================
@@ -856,9 +890,9 @@ function vn(html){document.querySelectorAll('.vn').forEach(e=>e.remove());const 
 function typeText(el,txt,done){let i=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){el.textContent=txt;done&&done();return}
   const iv=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(iv);done&&done()}},18);el.onclick=()=>{clearInterval(iv);el.textContent=txt;done&&done()}}
 function briefing(id){const m=MS[id]||{},t=TOP.find(x=>x.id===id),st=labS().st[id]||0;
-  const d=vn(`<p class="tx" id="vtx"></p><div id="vmore" hidden><b>Misi di ${esc(m.alat||t.n)}:</b><ul>${(m.misi||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:0 0 10px;font-size:13px;opacity:.75">${misiPick(id).length} langkah · topik ${esc(t.n)}${st?' · rekor '+'★'.repeat(st):''}</p></div><div class="row"><button class="btn ghost" id="vno">Nanti dulu</button><button class="btn" id="vgo">Mulai misi</button></div>`);
+  const d=vn(`<p class="tx" id="vtx"></p><div id="vmore" hidden><b>Misi di ${esc(m.alat||t.n)}:</b><ul>${(m.misi||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:0 0 10px;font-size:13px;opacity:.75">${SIMS[id]?'Praktikum '+SIMS[id].steps.length+' langkah + ':''}kuis ${misiPick(id).length} soal · topik ${esc(t.n)}${st?' · rekor '+'★'.repeat(st):''}</p></div><div class="row"><button class="btn ghost" id="vno">Nanti dulu</button><button class="btn" id="vgo">Mulai misi</button></div>`);
   typeText(d.querySelector('#vtx'),m.brief||'',()=>{d.querySelector('#vmore').hidden=false});
-  d.querySelector('#vno').onclick=()=>d.remove();d.querySelector('#vgo').onclick=()=>{d.remove();startMisi(id)};d.querySelector('#vgo').focus()}
+  d.querySelector('#vno').onclick=()=>d.remove();d.querySelector('#vgo').onclick=()=>{d.remove();SIMS[id]?simScreen(id):startMisi(id)};d.querySelector('#vgo').focus()}
 function misiPick(id){const pool=BANK.filter(q=>q.t===id&&!(q.kp&&!q.sub));const n=id===14?7:6;
   const cx=shuf(pool.filter(isCx)),bs=shuf(pool.filter(q=>!isCx(q)));const nc=Math.min(cx.length,Math.ceil(n/2));
   return [...bs.slice(0,n-nc),...cx.slice(0,nc)].slice(0,n).sort((a,b)=>(a.d||2)-(b.d||2)||(isCx(a)-isCx(b)))}
@@ -878,11 +912,11 @@ function labReport(){const id=G.topics[0],m=MS[id]||{},t=TOP.find(x=>x.id===id);
   const bk='misi:'+id;if(G.score>(P.best[bk]||0))P.best[bk]=G.score;P.hist.unshift({d:Date.now(),m:'misi',s:G.score,p:Math.round(acc*100)});P.hist=P.hist.slice(0,30);save();
   const next=TOP.find(x=>x.id===id+1);const firstClear=!prev&&st>0;
   $('#app').innerHTML=`<div class="dark"><div class="endbox"><p style="margin:0;opacity:.8">${m.ic||''} Meja ${id} · ${esc(m.alat||'')}</p><div class="big">${fail?'Misi belum lulus':'Misi selesai!'}</div><div style="font-size:28px">${starsH(st)}</div>
-  <p class="lede">Benar di percobaan pertama: ${Math.round(acc*100)}% · +${G.score+bonus} XP${fail?' · butuh minimal 40% benar untuk membuka meja berikutnya':firstClear&&next?` · Meja ${id+1} terbuka!`:''}</p>
+  <p class="lede">${(labS().plast||{})[id]!=null?`Skor praktikum: ${labS().plast[id]} · `:''}Kuis benar di percobaan pertama: ${Math.round(acc*100)}% · +${G.score+bonus} XP${fail?' · butuh minimal 40% benar untuk membuka meja berikutnya':firstClear&&next?` · Meja ${id+1} terbuka!`:''}</p>
   <div class="vnin" style="display:flex;gap:12px;align-items:flex-end;text-align:left;margin:16px 0"><div style="flex:0 0 80px">${profSvg()}</div><div class="report" style="flex:1;padding:12px 16px"><b>Prof. Kuanta:</b> ${fail?'Belum lulus, tapi tidak apa-apa. Baca laporan materi di bawah ini dulu, lalu coba lagi.':st===3?'Luar biasa! Kamu menguasai meja ini.':st===2?'Kerja bagus! Baca laporan ini untuk menutup celah pemahamanmu.':'Misi selesai, tapi masih banyak yang perlu diperkuat. Baca laporan ini, lalu ulangi misinya.'}</div></div>
   <div class="report"><h3>📋 Laporan Misi: ${esc(t.n)}</h3>${m.lap||''}</div>
   <div class="row" style="justify-content:center;margin-top:18px"><button class="btn lite" id="rlab">Kembali ke lab</button><button class="btn lite" id="ran">Analisis jawaban</button><button class="btn lite" id="rre">Ulangi misi</button>${next&&unlocked(id+1)?`<button class="btn" id="rnx">Meja ${id+1} →</button>`:''}</div></div></div>`;
-  scrollTo(0,0);$('#rlab').onclick=labMap;$('#ran').onclick=()=>finish();$('#rre').onclick=()=>startMisi(id);const nx=$('#rnx');if(nx)nx.onclick=()=>{labMap();setTimeout(()=>walkTo(id+1),300)}}
+  scrollTo(0,0);$('#rlab').onclick=labMap;$('#ran').onclick=()=>finish();$('#rre').onclick=()=>SIMS[id]?simScreen(id):startMisi(id);const nx=$('#rnx');if(nx)nx.onclick=()=>{labMap();setTimeout(()=>walkTo(id+1),300)}}
 // ================= LARI ELEKTRON (runner) =================
 const LC=['#3b82f6','#ff8a3d','#12b886'];
 function runOpts(q){if(typeof q.a==='boolean')return [{t:'Benar',c:q.a===true},{t:'Salah',c:q.a===false}];
@@ -985,6 +1019,296 @@ function runOver(){if(!R)return;const a=R;runStop();document.querySelectorAll('.
   ${miss.length?`<h3 style="text-align:left;margin-top:10px">Pelajari lagi (${miss.length})</h3>${miss.map(({q})=>{const ans=typeof q.a==='boolean'?(q.a?'Benar':'Salah'):q.o[q.a];return `<div class="miss"><div>${q.q}</div><p style="margin:6px 0 0"><b>Jawaban:</b> ${ans}</p>${q.ex?`<div style="opacity:.85;margin-top:4px">${q.ex}</div>`:''}</div>`}).join('')}`:''}
   <div class="row" style="justify-content:center;margin-top:16px"><button class="btn lite" id="rhm">Menu</button><button class="btn" id="rag">Lari lagi</button></div></div></div>`;
   scrollTo(0,0);$('#rhm').onclick=home;$('#rag').onclick=()=>runStart(a.tv)}
+// ================= PRAKTIKUM ENGINE =================
+const SIMS={};let SIM=null;window.__SIM=()=>SIM;
+const f2=(v,d=2)=>Number(v).toFixed(d).replace('.',',');
+const supN=e=>String(e).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+const sci=(v,d=2)=>{if(!isFinite(v))return '∞';if(v===0)return '0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/10**e;return f2(m,d)+'×10'+supN(e)};
+const BOX=(x,y,w,h)=>({x,y,w,h});
+function pl(xs,f,X,Y,b){return xs.map(x=>{const y=f(x);const px=b.x+(x-X[0])/(X[1]-X[0])*b.w;let py=b.y+b.h-(y-Y[0])/(Y[1]-Y[0])*b.h;py=Math.max(b.y,Math.min(b.y+b.h,py));return isFinite(py)?px.toFixed(1)+','+py.toFixed(1):''}).filter(Boolean).join(' ')}
+const rng=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const mx=(x,X,b)=>b.x+(x-X[0])/(X[1]-X[0])*b.w, my=(y,Y,b)=>b.y+b.h-(y-Y[0])/(Y[1]-Y[0])*b.h;
+function axes(b,xl,yl){return `<g class="ax"><line x1="${b.x}" y1="${b.y+b.h}" x2="${b.x+b.w}" y2="${b.y+b.h}"/><line x1="${b.x}" y1="${b.y}" x2="${b.x}" y2="${b.y+b.h}"/><text x="${b.x+b.w}" y="${b.y+b.h+16}" text-anchor="end">${xl}</text><text x="${b.x+4}" y="${b.y-6}">${yl}</text></g>`}
+const SV=inner=>`<svg viewBox="0 0 600 360" class="ssvg" role="img">${inner}</svg>`;
+function simScreen(id){const sim=SIMS[id];if(!sim){startMisi(id);return}stopGames();G=null;
+  const S={id,step:0,score:0,fails:0,sel:null,failed:false,t:0};sim.init(S);SIM={sim,S,raf:0};
+  const ctl=(sim.controls||[]).map(c=>c.k==='slider'?`<label class="sl"><span>${c.l} <b id="v_${c.id}"></b></span><input type="range" data-sl="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${S[c.id]}" aria-label="${esc(strip(c.l))}"></label>`
+    :c.k==='btns'?`<div class="sbtns">${c.l?`<span class="sbl">${c.l}</span>`:''}${c.items.map(([a,l])=>`<button class="btn sm lite" data-act="${a}">${l}</button>`).join('')}</div>`
+    :c.k==='input'?`<div class="sbtns"><span class="sbl">${c.l}</span><input class="sinp" id="in_${c.id}" inputmode="decimal" placeholder="${c.ph||''}"><button class="btn sm" data-act="${c.act}">Cek</button></div>`:'').join('');
+  $('#app').innerHTML=`<div class="dark simw"><div class="topbar"><button class="btn sm lite" id="sx">← Lab</button><span class="pill">🧪 ${esc(sim.title)}</span><span class="pill">Skor <b id="ssc">0</b></span></div>
+  <div class="wbw"><div class="sbub"><div class="pf">${profSvg()}</div><div class="sbt" id="sbt"></div></div>
+  <div class="wb"><div class="stg"><div class="sst" id="sst"></div><div class="read" id="srd"></div></div>
+  <div class="pnl">${sim.tools?`<h4>Alat & bahan</h4><p class="hint2">Seret ke meja kerja, atau ketuk alat lalu ketuk tempatnya. Ketuk benda di meja untuk mengambilnya kembali.</p><div class="tray" id="stray">${sim.tools.map(t=>`<button class="tool" data-tool="${t.id}">${t.ic||''} ${t.n}</button>`).join('')}</div>`:''}
+  ${ctl?`<h4>Kontrol</h4><div class="ctl" id="sctl">${ctl}</div>`:''}
+  <h4>Langkah praktikum</h4><ol class="chk2" id="schk"></ol>
+  <div class="row" style="margin-top:12px"><button class="btn" id="snext" disabled>Lanjut ke kuis misi →</button><button class="lnk" id="sskip" style="color:#aab4dc">Lewati praktikum</button></div></div></div></div></div>`;
+  scrollTo(0,0);
+  $('#sx').onclick=()=>{simStop();labMap()};$('#sskip').onclick=()=>{simStop();startMisi(id)};$('#snext').onclick=()=>{const L=labS();L.prak=L.prak||{};L.prak[id]=Math.max(L.prak[id]||0,S.score);L.plast=L.plast||{};L.plast[id]=S.score;P.xp+=S.score;save();simStop();startMisi(id)};
+  document.querySelectorAll('[data-sl]').forEach(r=>r.addEventListener('input',()=>{S[r.dataset.sl]=+r.value;simUpdate()}));
+  const pn=$('.pnl');pn.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){sim.act(S,a.dataset.act);simUpdate()}});
+  const tray=$('#stray');if(tray)tray.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tool]');if(!b)return;e.preventDefault();S.hold=true;const tool=b.dataset.tool;const gh=b.cloneNode(true);gh.classList.add('ghost');document.body.appendChild(gh);let moved=false;const x0=e.clientX,y0=e.clientY;
+    const mv=ev=>{gh.style.left=ev.clientX-24+'px';gh.style.top=ev.clientY-22+'px';if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>6)moved=true};mv(e);
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);gh.remove();const el=document.elementFromPoint(ev.clientX,ev.clientY);const sl=el&&el.closest('#sst [data-slot]');
+      if(sl&&moved)simDrop(tool,sl.dataset.slot);else if(!moved){S.sel=S.sel===tool?null:tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x.dataset.tool===S.sel));if(S.sel)toast('Sekarang ketuk tempatnya di meja kerja')}};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+  $('#sst').addEventListener('pointerdown',()=>{S.hold=true});addEventListener('pointerup',()=>setTimeout(()=>{if(SIM&&SIM.S===S)S.hold=false},350));
+  $('#sst').addEventListener('click',e=>{const sl=e.target.closest('[data-slot]');if(sl&&S.sel){simDrop(S.sel,sl.dataset.slot);return}
+    if(sl&&sim.tap){sim.tap(S,sl.dataset.slot);simUpdate();return}const a=e.target.closest('[data-act]');if(a){sim.act(S,a.dataset.act);simUpdate();return}
+    if(sim.tapXY){const svg=$('#sst svg');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());sim.tapXY(S,p.x,p.y);simUpdate()}});
+  say(`${sim.intro}<br><b>Langkah 1:</b> ${sim.steps[0].t}`);simUpdate();
+  if(sim.tick){let last=performance.now();const loop=ts=>{if(!SIM||SIM.S!==S)return;const dt=Math.max(0,Math.min(0.05,(ts-last)/1000));last=ts;S.t+=dt;sim.tick(S,dt);if(!S.hold&&!S.failed)$('#sst').innerHTML=sim.view(S);SIM.raf=requestAnimationFrame(loop)};SIM.raf=requestAnimationFrame(loop)}}
+function simStop(){if(SIM){cancelAnimationFrame(SIM.raf);SIM=null}document.querySelectorAll('.sfail').forEach(e=>e.remove())}
+function say(h){const e=$('#sbt');if(e)e.innerHTML=h}
+function simDrop(tool,slot){const {sim,S}=SIM;const r=sim.drop&&sim.drop(S,tool,slot);S.sel=null;document.querySelectorAll('.tool').forEach(x=>x.classList.remove('on'));if(r)say(r);simUpdate()}
+function simUpdate(){if(!SIM)return;const {sim,S}=SIM;
+  if(!S.failed&&sim.fail){const fl=sim.fail(S);if(fl){S.failed=true;S.fails++;S.score=Math.max(0,S.score-10);simRender();simFail(fl);return}}
+  let adv=false;while(S.step<sim.steps.length&&sim.steps[S.step].ok(S)){const st=sim.steps[S.step];S.step++;S.score+=20;adv=true;
+    say(`<b>✓ Langkah ${S.step} selesai (+20).</b> ${st.ex}`+(S.step<sim.steps.length?`<br><b>Langkah ${S.step+1}:</b> ${sim.steps[S.step].t}`:'<br><b>🎉 Semua langkah praktikum selesai!</b> Tekan "Lanjut ke kuis misi".'))}
+  if(adv)toast('Langkah praktikum selesai +20');simRender()}
+function simRender(){const {sim,S}=SIM;$('#sst').innerHTML=sim.view(S);$('#srd').innerHTML=sim.read(S).map(([k,v,c])=>`<div class="${c||''}"><span>${k}</span><b>${v}</b></div>`).join('');
+  $('#schk').innerHTML=sim.steps.map((s,i)=>`<li class="${i<S.step?'ok':i===S.step?'cur':''}">${s.t}</li>`).join('');$('#ssc').textContent=S.score;
+  $('#snext').disabled=S.step<sim.steps.length;
+  (sim.controls||[]).forEach(c=>{if(c.k!=='slider')return;const r=document.querySelector(`[data-sl="${c.id}"]`);if(r&&+r.value!==S[c.id])r.value=S[c.id];const v=$('#v_'+c.id);if(v)v.textContent=c.fmt?c.fmt(S[c.id]):S[c.id]})}
+function simFail(fl){const {sim,S}=SIM;const st=$('#sst');st.classList.add('boom');setTimeout(()=>st.classList.remove('boom'),700);
+  const d=document.createElement('div');d.className='sfail';d.innerHTML=`<div class="smoke">${Array.from({length:9},(_,i)=>`<i style="left:${10+i*9}%;animation-delay:${(i%4)*0.25}s"></i>`).join('')}</div><div class="box" role="alertdialog" aria-modal="true"><div style="font-size:42px">${fl.ic||'💥'}</div><h3>${fl.t}</h3><p>${fl.ex}</p><p style="font-size:13px;opacity:.75">Skor −10. Perbaiki susunanmu lalu coba lagi.</p><button class="btn" id="sfx">Perbaiki & coba lagi</button></div>`;
+  document.body.appendChild(d);d.querySelector('#sfx').onclick=()=>{d.remove();sim.recover(S);S.failed=false;simUpdate()};d.querySelector('#sfx').focus()}
+// ================= SIMULASI PER MEJA =================
+// 1 Kristal
+{const P3=(x,y,z)=>[200+x*170-z*80,280-y*170+z*60];const C=[];for(const x of[0,1])for(const y of[0,1])for(const z of[0,1])C.push([x,y,z]);
+ const F=[[.5,.5,0],[.5,.5,1],[0,.5,.5],[1,.5,.5],[.5,0,.5],[.5,1,.5]];
+ const SL=[...C.map((p,i)=>['c'+i,p]),...F.map((p,i)=>['f'+i,p]),['b',[.5,.5,.5]]];
+ const info=S=>{const c=SL.filter(([k])=>k[0]==='c'&&S.occ[k]).length,f=SL.filter(([k])=>k[0]==='f'&&S.occ[k]).length,b=S.occ.b?1:0;
+   const type=c===8&&!f&&!b?'SC':c===8&&!f&&b?'BCC':c===8&&f===6&&!b?'FCC':null;const n=c/8+f/2+b;const Rm={SC:.5,BCC:Math.sqrt(3)/4,FCC:Math.sqrt(2)/4}[type];return {c,f,b,type,n,Rm}};
+ SIMS[1]={title:'Membangun sel satuan kubik',intro:'Di meja ini ada rangka kubus kosong dengan konstanta kisi a. Kita bangun SC, BCC, lalu FCC dari atom-atom ini.',
+ tools:[{id:'atom',n:'Atom',ic:'🔵'}],controls:[{k:'slider',id:'R',l:'Jari-jari atom R',min:.15,max:.5,step:.002,fmt:v=>f2(v,3)+' a'}],
+ init:S=>{S.occ={};S.R=.2},
+ drop:(S,t,s)=>{if(S.occ[s])return 'Posisi itu sudah terisi.';S.occ[s]=1},tap:(S,s)=>{if(S.occ[s])delete S.occ[s]},
+ view:S=>{const I=info(S);const E=[];C.forEach(a=>C.forEach(b=>{if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])===1&&a<b){const p=P3(...a),q=P3(...b);E.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`)}}));
+   const over=I.type&&S.R>I.Rm+0.004;const r=S.R*170*.82;
+   const items=SL.map(([k,p])=>({k,p,z:p[2]})).sort((a,b)=>b.z-a.z).map(({k,p})=>{const [x,y]=P3(...p);return S.occ[k]?`<g data-slot="${k}"><circle cx="${x}" cy="${y}" r="${r}" fill="${k[0]==='c'?'#6f8cff':k[0]==='f'?'#ff4f6d':'#12b886'}" opacity=".82" stroke="${over?'#d92d4a':'#1d2340'}" stroke-width="${over?3:1.2}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.3}" fill="#fff" opacity=".5"/></g>`:`<circle data-slot="${k}" cx="${x}" cy="${y}" r="13" fill="rgba(35,71,214,.08)" stroke="#2347d6" stroke-dasharray="4 3" stroke-width="1.6"/>`}).join('');
+   return SV(`<g stroke="#55607a" stroke-width="2">${E.join('')}</g>${items}<text x="470" y="40" font-weight="700" font-size="16">${I.type||'Belum lengkap'}</text><text x="470" y="62">sudut ${I.c}/8 · muka ${I.f}/6 · pusat ${I.b}</text>`)},
+ read:S=>{const I=info(S);const pf=I.type?I.n*4/3*Math.PI*S.R**3:0;return [['Struktur',I.type||'—'],['Atom per sel',`${I.c}×⅛ + ${I.f}×½ + ${I.b} = ${f2(I.n,2)}`],['R maksimum',I.type?f2(I.Rm,3)+' a':'—'],['Fraksi pengepakan',I.type?f2(pf,3):'—',I.type&&S.R>I.Rm?'bad':'']]},
+ fail:S=>{const I=info(S);if(I.type&&S.R>I.Rm+0.004)return {ic:'💥',t:'Atom saling bertumpuk!',ex:`Pada ${I.type} atom bersentuhan di sepanjang ${I.type==='FCC'?'diagonal muka (√2·a = 4R)':I.type==='BCC'?'diagonal ruang (√3·a = 4R)':'rusuk (a = 2R)'}, jadi R maksimum ${f2(I.Rm,3)}a. Jari-jari lebih besar berarti awan elektron atom saling menembus, padahal tolakan Pauli mencegahnya.`}},
+ recover:S=>{const I=info(S);S.R=Math.round((I.Rm-0.04)*500)/500},
+ steps:[{t:'Seret atom ke 8 sudut kubus untuk membuat kisi SC.',ok:S=>info(S).type==='SC',ex:'SC: 8 × ⅛ = 1 atom per sel, karena tiap atom sudut dipakai bersama 8 sel.'},
+  {t:'Tambahkan satu atom di pusat badan untuk membuat BCC.',ok:S=>info(S).type==='BCC',ex:'BCC: 8 × ⅛ + 1 = 2 atom per sel, dengan 8 tetangga terdekat pada jarak √3a/2.'},
+  {t:'Ubah menjadi FCC: ketuk atom pusat untuk mengambilnya, lalu isi 6 pusat muka.',ok:S=>info(S).type==='FCC',ex:'FCC: 8 × ⅛ + 6 × ½ = 4 atom per sel, dengan 12 tetangga terdekat.'},
+  {t:'Atur jari-jari R sampai atom FCC tepat bersentuhan, sehingga pengepakannya maksimum.',ok:S=>info(S).type==='FCC'&&Math.abs(S.R-Math.SQRT2/4)<0.006,ex:'R = √2a/4 = 0,354a. Fraksi pengepakan = 4·(4/3)πR³/a³ = π√2/6 ≈ 0,74, paling rapat di antara kisi kubik.'}]}}
+// 2 Ikatan
+{const al=1.7476,K=1.44,r0=.281,Bc=al*K*r0**8/9;const U=r=>-al*K/r+Bc/r**9,F=r=>-al*K/r**2+9*Bc/r**10;
+ const SAMP=[['NaCl','ionik'],['Intan','kovalen'],['Cu','logam'],['Ar padat','vdw']];const LB={ionik:'Ionik',kovalen:'Kovalen',logam:'Logam',vdw:'Van der Waals'};
+ SIMS[2]={title:'Kurva energi ikatan ion',intro:'Dua ion, Na⁺ dan Cl⁻, dipasang di rel jarak. Ukur energi potensialnya U(r) saat jaraknya diubah.',
+ tools:Object.entries(LB).map(([id,n])=>({id,n,ic:'🏷️'})),controls:[{k:'slider',id:'r',l:'Jarak antarion r',min:.18,max:.8,step:.001,fmt:v=>f2(v,3)+' nm'},{k:'btns',items:[['rec','📋 Catat energi ikat']]}],
+ init:S=>{S.r=.6;S.lab={};S.rec=null},act:(S,a)=>{if(a==='rec'){if(Math.abs(S.r-r0)<0.005){S.rec=U(S.r);say(`Tercatat: U(r0) = ${f2(S.rec,2)} eV.`)}else say('Belum di posisi kesetimbangan: lihat panah gaya, cari saat gaya totalnya nol.')}},
+ drop:(S,t,s)=>{S.lab[s]=t;const ok=SAMP.find(x=>x[0]===s)[1]===t;return ok?`${s} = ${LB[t]}. Tepat!`:`Hmm, ${s} bukan ikatan ${LB[t]}. Coba lagi.`},tap:(S,s)=>{delete S.lab[s]},
+ view:S=>{const px=40+S.r*500;const f=F(S.r);const b=BOX(60,170,500,150);const X=[.18,.8],Yr=[-9,6];
+   const arrow=Math.abs(f)<0.5?'':f>0?`<path d="M${px+30} 70 h40 l-8 -6 m8 6 l-8 6" stroke="#d92d4a" stroke-width="3" fill="none"/><text x="${px+30}" y="58" fill="#d92d4a">tolak</text>`:`<path d="M${px+70} 70 h-40 l8 -6 m-8 6 l8 6" stroke="#2347d6" stroke-width="3" fill="none"/><text x="${px+30}" y="58" fill="#2347d6">tarik</text>`;
+   const samp=SAMP.map(([n,c],i)=>{const x=440+(i%2)*80,y=20+Math.floor(i/2)*62;const l=S.lab[n];const ok=l===c;return `<g data-slot="${n}"><rect x="${x}" y="${y}" width="74" height="54" rx="8" fill="${l?(ok?'#e3f7ee':'#fde8ec'):'#fff'}" stroke="${l?(ok?'#12a26b':'#d92d4a'):'#2347d6'}" stroke-dasharray="${l?'':'4 3'}"/><text x="${x+37}" y="${y+22}" text-anchor="middle" font-weight="700">${n}</text><text x="${x+37}" y="${y+42}" text-anchor="middle" font-size="11">${l?LB[l]:'seret label'}</text></g>`}).join('');
+   return SV(`<line x1="40" y1="100" x2="420" y2="100" stroke="#aab" stroke-width="4"/><circle cx="40" cy="70" r="16" fill="#6f8cff"/><text x="40" y="75" text-anchor="middle" fill="#fff" font-weight="700">Na⁺</text><circle cx="${px}" cy="70" r="26" fill="#12b886"/><text x="${px}" y="75" text-anchor="middle" fill="#fff" font-weight="700">Cl⁻</text>${S.r<.215?`<circle cx="${px-14}" cy="70" r="30" fill="none" stroke="#d92d4a" stroke-width="3" stroke-dasharray="3 3"/>`:''}${arrow}${samp}
+   ${axes(b,'r (nm)','U (eV)')}<line x1="${b.x}" y1="${my(0,Yr,b)}" x2="${b.x+b.w}" y2="${my(0,Yr,b)}" stroke="#bbb" stroke-dasharray="4 4"/><polyline points="${pl(rng(.2,.8,160),U,X,Yr,b)}" fill="none" stroke="#2347d6" stroke-width="2.5"/><circle cx="${mx(S.r,X,b)}" cy="${Math.max(b.y,my(U(S.r),Yr,b))}" r="7" fill="#ff4f6d"/>`)},
+ read:S=>[['r',f2(S.r,3)+' nm'],['U(r)',f2(U(S.r),2)+' eV'],['Gaya total',Math.abs(F(S.r))<0.5?'≈ 0 (setimbang)':F(S.r)>0?'tolak':'tarik',Math.abs(F(S.r))<0.5?'':'warn'],['Energi ikat tercatat',S.rec==null?'—':f2(-S.rec,2)+' eV']],
+ fail:S=>S.r<0.2?{ic:'💢',t:'Tolakan Pauli!',ex:'Saat awan elektron kedua ion bertumpuk, larangan Pauli memaksa elektron ke tingkat energi lebih tinggi, sehingga suku tolakan B/rⁿ naik sangat tajam. Ion terpental menjauh.'}:null,recover:S=>{S.r=.35},
+ steps:[{t:'Geser jarak r sampai gaya total nol (energi potensial minimum).',ok:S=>Math.abs(S.r-r0)<0.005,ex:'Pada r0 = 0,281 nm gaya tarik Coulomb sama dengan gaya tolak Pauli, dan energinya minimum. Inilah jarak ikatan NaCl.'},
+  {t:'Tekan "Catat energi ikat" saat berada di r0.',ok:S=>S.rec!=null,ex:'U(r0) = −αe²/(4πε0r0)(1 − 1/n) ≈ −7,96 eV dengan α = 1,7476 (Madelung). Eksperimennya 7,98 eV, sangat cocok.'},
+  {t:'Seret label jenis ikatan ke keempat sampel.',ok:S=>SAMP.every(([n,c])=>S.lab[n]===c),ex:'NaCl ionik (tarik ion + dan −), intan kovalen (berbagi elektron), Cu logam (lautan elektron), Ar padat Van der Waals (dipol sesaat, sangat lemah).'}]}}
+// 3 Hidrogen
+{const En=n=>-13.6/n/n;const col=l=>l<380?'#8a5cff':l<450?'#7b3cff':l<495?'#2f8cff':l<570?'#2fbf5a':l<590?'#e6c300':l<620?'#ff8a3d':l<750?'#e3263b':'#8a2b2b';
+ SIMS[3]={title:'Spektroskopi atom hidrogen',intro:'Atom hidrogen ada di dalam tabung. Lampu foton di kiri bisa diatur energinya. Elektron hanya mau naik tingkat kalau energi foton cocok.',
+ controls:[{k:'slider',id:'E',l:'Energi foton lampu',min:.5,max:15,step:.01,fmt:v=>f2(v,2)+' eV'},{k:'btns',items:[['fire','💡 Tembakkan foton'],['reset','↺ Kembalikan ke n = 1']]}],
+ init:S=>{S.n=1;S.E=5;S.lines=[];S.ion=false;S.fx=null;S.ionFrom=0},
+ act:(S,a)=>{if(a==='reset'){S.n=1;S.ion=false;return}
+  if(a==='fire'){if(S.ion){say('Atom sudah terionisasi. Kembalikan dulu elektronnya.');return}const lim=-En(S.n);if(S.E>=lim-0.005){S.ion=true;S.ionFrom=S.n;S.fx={k:'in',t:0};say(`Foton ${f2(S.E)} eV ≥ ${f2(lim)} eV: elektron lepas, atom <b>terionisasi</b>!`);return}
+   for(let m=S.n+1;m<=6;m++){const d=En(m)-En(S.n);if(Math.abs(S.E-d)<0.03){S.fx={k:'in',t:0};S.n=m;say(`Foton diserap! Elektron naik ke n = ${m} (ΔE = ${f2(d)} eV).`);return}}
+   S.fx={k:'miss',t:0};say(`Foton ${f2(S.E)} eV lewat begitu saja: energinya tidak sama dengan selisih tingkat mana pun dari n = ${S.n}.`)}
+  if(a.startsWith('em')){const k=+a.slice(2);if(S.ion||k>=S.n)return;const d=En(S.n)-En(k);const l=1240/d;S.lines.push({a:S.n,b:k,l});S.fx={k:'out',t:0,c:col(l)};say(`Elektron turun ${S.n} → ${k}: foton ${f2(d)} eV, λ = ${f2(l,1)} nm ${l<380?'(UV)':l>750?'(inframerah)':'(cahaya tampak)'}.`);S.n=k}},
+ tick:(S,dt)=>{if(S.fx){S.fx.t+=dt;if(S.fx.t>1)S.fx=null}},
+ view:S=>{const cx=170,cy=170;const rr=n=>18+Math.sqrt(n*n)*22;let orb='';for(let n=1;n<=6;n++)orb+=`<circle cx="${cx}" cy="${cy}" r="${rr(n)}" fill="none" stroke="#9aa6c4" stroke-dasharray="${n===S.n&&!S.ion?'':'3 4'}" stroke-width="${n===S.n&&!S.ion?2:1}"/>`;
+  const ang=S.t*2.2;const er=S.ion?160:rr(S.n);const ex=cx+er*Math.cos(ang),ey=cy+er*Math.sin(ang)*(S.ion?0:1);
+  let fx='';if(S.fx){const p=S.fx.t;if(S.fx.k==='in'||S.fx.k==='miss'){const x=-20+p*(S.fx.k==='miss'?380:cx+20);fx=`<path d="M${x-40} ${cy} q5 -10 10 0 t10 0 t10 0 t10 0" stroke="#ffb000" stroke-width="3" fill="none"/>`}else{fx=`<circle cx="${ex}" cy="${ey}" r="${10+p*120}" fill="none" stroke="${S.fx.c}" stroke-width="4" opacity="${1-p}"/>`}}
+  const lad=[1,2,3,4,5,6].map(n=>{const y=330-230*(1-1/n);const lx=n%2?528:396,an=n%2?'start':'end';return `<g ${n<S.n&&!S.ion?`data-act="em${n}"`:''}><line x1="400" y1="${y}" x2="520" y2="${y}" stroke="${n===S.n&&!S.ion?'#ff4f6d':'#55607a'}" stroke-width="${n===S.n&&!S.ion?4:2}"/><text x="${lx}" y="${y+4}" font-size="11" text-anchor="${an}">n=${n}: ${f2(En(n),2)}</text>${n<S.n&&!S.ion?`<rect x="398" y="${y-9}" width="124" height="18" fill="rgba(255,79,109,.12)" rx="4"/><text x="460" y="${y-3}" text-anchor="middle" font-size="10" fill="#d92d4a">ketuk: turun ke sini</text>`:''}</g>`}).join('');
+  const spec=S.lines.map(L=>{const x=360+Math.max(0,Math.min(1,(L.l-380)/(750-380)))*230;const vis=L.l>=380&&L.l<=750;return vis?`<line x1="${x}" y1="10" x2="${x}" y2="34" stroke="${col(L.l)}" stroke-width="3"/>`:''}).join('');
+  return SV(`<rect x="355" y="8" width="240" height="28" fill="#111"/><text x="360" y="50" font-size="10">380 nm</text><text x="560" y="50" font-size="10">750 nm</text>${spec}${orb}<circle cx="${cx}" cy="${cy}" r="9" fill="#ff4f6d"/><text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#fff" font-size="10">p⁺</text><circle cx="${ex}" cy="${ey}" r="7" fill="#2347d6"/>${fx}<rect x="0" y="${cy-20}" width="26" height="40" rx="4" fill="#ffd166" stroke="#a86b00"/><text x="400" y="74" font-size="11">Tingkat energi (eV, skala tidak linear)</text>${lad}${S.ion?`<text x="${cx}" y="345" text-anchor="middle" fill="#d92d4a" font-weight="700">TERIONISASI</text>`:''}`)},
+ read:S=>[['Tingkat elektron',S.ion?'n = ∞ (lepas)':'n = '+S.n],['Energi tingkat',S.ion?'0 eV':f2(En(S.n),2)+' eV'],['Foton lampu',f2(S.E,2)+' eV'],['Garis tercatat',S.lines.length?S.lines.slice(-3).map(l=>`${l.a}→${l.b}: ${f2(l.l,1)} nm`).join('; '):'—']],
+ steps:[{t:'Atur energi foton lalu tembakkan untuk menaikkan elektron dari n = 1 ke n = 3.',ok:S=>S.n===3&&!S.ion,ex:'12,09 eV = 13,6(1 − 1/9). Atom hanya menyerap foton yang energinya tepat sama dengan selisih dua tingkat.'},
+  {t:'Ketuk tingkat n = 2 pada tangga energi: hasilkan garis Hα (Balmer).',ok:S=>S.lines.some(l=>l.a===3&&l.b===2),ex:'ΔE = 1,89 eV sehingga λ = 656 nm (merah). Semua garis yang berakhir di n = 2 membentuk deret Balmer.'},
+  {t:'Turunkan elektron ke n = 1: hasilkan garis Lyman pertama.',ok:S=>S.lines.some(l=>l.a===2&&l.b===1),ex:'ΔE = 10,2 eV sehingga λ = 121,6 nm (ultraviolet). Garis yang berakhir di n = 1 membentuk deret Lyman.'},
+  {t:'Dari keadaan dasar, ionisasi atomnya dengan foton yang cukup.',ok:S=>S.ion&&S.ionFrom===1,ex:'Energi ionisasi hidrogen = 13,6 eV, yaitu batas deret Lyman. Elektron dengan E ≥ 0 tidak lagi terikat.'}]}}
+// 4 Operator
+{const FN={e:'e^(ikx)',s:'sin(kx)',x:'x'};const OP={p:'p̂ = −iħ d/dx',d2:'d²/dx²',xo:'x̂ (kali x)',H:'Ĥ = −(ħ²/2m) d²/dx²'};
+ const RES={'p|e':['ħk·e^(ikx)','ħk'],'p|s':['−iħk·cos(kx)',null],'p|x':['−iħ',null],'d2|e':['−k²·e^(ikx)','−k²'],'d2|s':['−k²·sin(kx)','−k²'],'d2|x':['0','0'],'xo|e':['x·e^(ikx)',null],'xo|s':['x·sin(kx)',null],'xo|x':['x²',null],'H|e':['(ħ²k²/2m)·e^(ikx)','ħ²k²/2m'],'H|s':['(ħ²k²/2m)·sin(kx)','ħ²k²/2m'],'H|x':['0','0']};
+ SIMS[4]={title:'Mesin operator kuantum',intro:'Mesin ini menerapkan operator pada fungsi gelombang. Kalau hasilnya hanya kelipatan fungsi semula, fungsi itu adalah fungsi eigen dan lampunya menyala hijau.',
+ tools:Object.entries(OP).map(([id,n])=>({id,n,ic:'⚙️'})),
+ init:S=>{S.out={};S.c1=null;S.c2=null;S.orders={}},
+ drop:(S,t,s)=>{if(s.startsWith('f')){const f=s.slice(1);const r=RES[t+'|'+f];S.out[f]={op:t,r};return r[1]!=null?`${OP[t]} pada ${FN[f]} = ${r[0]}: <b>fungsi eigen</b> dengan nilai eigen ${r[1]}.`:`${OP[t]} pada ${FN[f]} = ${r[0]}: bukan kelipatan ${FN[f]}, jadi <b>bukan fungsi eigen</b>.`}
+  if(s==='c1'||s==='c2'){if(t!=='p'&&t!=='xo')return 'Mesin komutator ini khusus untuk x̂ dan p̂.';S[s]=t;if(S.c1&&S.c2&&S.c1!==S.c2){S.orders[S.c1+S.c2]=1;return S.c1==='xo'?'x̂p̂f = x(−iħf′) = −iħxf′.':'p̂x̂f = −iħ(xf)′ = −iħ(f + xf′).'}}},
+ tap:(S,s)=>{if(s==='c1'||s==='c2')S[s]=null;else delete S.out[s.slice(1)]},
+ view:S=>{const fc=Object.entries(FN).map(([k,n],i)=>{const o=S.out[k];const x=30+i*190;const eig=o&&o.r[1]!=null;return `<g data-slot="f${k}"><rect x="${x}" y="30" width="170" height="130" rx="14" fill="${o?(eig?'#e3f7ee':'#fde8ec'):'#fff'}" stroke="${o?(eig?'#12a26b':'#d92d4a'):'#2347d6'}" stroke-width="2" stroke-dasharray="${o?'':'5 4'}"/><text x="${x+85}" y="58" text-anchor="middle" font-weight="700" font-size="16">ψ = ${n}</text><text x="${x+85}" y="84" text-anchor="middle" font-size="11">${o?OP[o.op]:'jatuhkan operator di sini'}</text>${o?`<text x="${x+85}" y="110" text-anchor="middle" font-size="13">= ${o.r[0]}</text><circle cx="${x+85}" cy="138" r="9" fill="${eig?'#12a26b':'#d92d4a'}"/><text x="${x+100}" y="142" font-size="11">${eig?'eigen: '+o.r[1]:'bukan eigen'}</text>`:''}</g>`}).join('');
+   const slot=(k,x)=>`<g data-slot="${k}"><rect x="${x}" y="230" width="120" height="60" rx="12" fill="#fff" stroke="#5b2be0" stroke-dasharray="${S[k]?'':'5 4'}" stroke-width="2"/><text x="${x+60}" y="265" text-anchor="middle" font-weight="700">${S[k]?OP[S[k]].split(' ')[0]:k==='c1'?'operator 1':'operator 2'}</text></g>`;
+   const both=S.orders.xop&&S.orders.pxo;
+   return SV(`${fc}<text x="30" y="215" font-weight="700">Mesin komutator: terapkan operator 2 dulu, lalu operator 1, pada f(x)</text>${slot('c1',30)}<text x="165" y="266" font-size="20">∘</text>${slot('c2',185)}<text x="320" y="266" font-size="16">f(x)</text><text x="380" y="250" font-size="12">x̂p̂ ${S.orders.xop?'✓':'…'} · p̂x̂ ${S.orders.pxo?'✓':'…'}</text>${both?`<text x="380" y="276" font-weight="700" fill="#12a26b">[x̂, p̂]f = iħf</text>`:''}`)},
+ read:S=>[['Diuji',Object.keys(S.out).length+' fungsi'],['Komutator',S.orders.xop&&S.orders.pxo?'[x̂,p̂] = iħ':'belum lengkap']],
+ steps:[{t:'Cari fungsi eigen dari operator momentum: seret p̂ ke ketiga fungsi.',ok:S=>S.out.e&&S.out.e.op==='p',ex:'p̂e^(ikx) = ħk·e^(ikx). Gelombang bidang punya momentum pasti ħk, sedangkan sin(kx) adalah campuran +ħk dan −ħk.'},
+  {t:'Tunjukkan sin(kx) adalah fungsi eigen d²/dx² (atau Ĥ partikel bebas).',ok:S=>S.out.s&&(S.out.s.op==='d2'||S.out.s.op==='H'),ex:'d²/dx² sin(kx) = −k² sin(kx). Jadi sin(kx) adalah fungsi eigen energi partikel bebas (E = ħ²k²/2m), walaupun bukan fungsi eigen momentum.'},
+  {t:'Pakai mesin komutator: x̂ lalu p̂, kemudian tukar urutannya (ketuk slot untuk mengosongkan).',ok:S=>S.orders.xop&&S.orders.pxo,ex:'x̂p̂f − p̂x̂f = −iħxf′ + iħ(f + xf′) = iħf. Jadi [x̂,p̂] = iħ: posisi dan momentum tidak dapat diukur pasti bersamaan.'}]}}
+// 5 Zeeman
+{const muB=5.79e-5;SIMS[5]={title:'Efek Zeeman',intro:'Lampu atom diletakkan di antara kutub elektromagnet. Kita amati transisi 4d → 3p saat medan B dinyalakan.',
+ controls:[{k:'slider',id:'B',l:'Medan magnet B',min:0,max:3,step:.01,fmt:v=>f2(v,2)+' T'},{k:'btns',l:'Berapa garis spektrum yang muncul saat B ≠ 0?',items:[['a3','3 garis'],['a9','9 garis'],['a15','15 garis']]}],
+ init:S=>{S.B=0;S.ans=0},act:(S,a)=>{const v=+a.slice(1);S.ans=v;if(v!==3){S.score=Math.max(0,S.score-5);say('Belum tepat (−5). Ingat aturan seleksi Δml = 0, ±1 dan jarak antar sublevel yang sama.')}},
+ view:S=>{const sp=S.B*14;const lv=(l,y,c)=>{let s='';for(let m=-l;m<=l;m++)s+=`<line x1="60" y1="${y-m*sp}" x2="230" y2="${y-m*sp}" stroke="${c}" stroke-width="2.5"/><text x="236" y="${y-m*sp+4}" font-size="10">${S.B>0.05?'ml='+m:''}</text>`;return s};
+   let tr='';if(S.B>0.05){[-1,0,1].forEach((d,i)=>{const c=['#2f8cff','#12a26b','#d92d4a'][i];for(let m=-1;m<=1;m++){const mu=m+d;if(Math.abs(mu)>2)continue;const x=80+(m+1)*50+i*12;tr+=`<line x1="${x}" y1="${90-mu*sp}" x2="${x}" y2="${270-m*sp}" stroke="${c}" stroke-width="1.5" opacity=".8"/>`}})}else tr=`<line x1="145" y1="90" x2="145" y2="270" stroke="#7b3cff" stroke-width="2"/>`;
+   const lines=S.B>0.05?[-1,0,1].map((d,i)=>`<line x1="${450+d*S.B*35}" y1="120" x2="${450+d*S.B*35}" y2="220" stroke="${['#2f8cff','#12a26b','#d92d4a'][i]}" stroke-width="4"/>`).join(''):`<line x1="450" y1="120" x2="450" y2="220" stroke="#7b3cff" stroke-width="4"/>`;
+   return SV(`<text x="60" y="60" font-weight="700">4d (l = 2)</text>${lv(2,90,'#5b2be0')}<text x="60" y="320" font-weight="700">3p (l = 1)</text>${lv(1,270,'#ff8a3d')}${tr}<rect x="330" y="110" width="240" height="120" fill="#111" rx="6"/>${lines}<text x="450" y="255" text-anchor="middle">Spektrometer</text><rect x="300" y="20" width="40" height="70" fill="#b0b8cc" stroke="#55607a"/><rect x="560" y="20" width="40" height="70" fill="#b0b8cc" stroke="#55607a"/><text x="320" y="60" text-anchor="middle" font-weight="700">N</text><text x="580" y="60" text-anchor="middle" font-weight="700">S</text>${S.B>0?`<path d="M345 55 H555" stroke="#2347d6" stroke-width="${1+S.B}" stroke-dasharray="6 5"/>`:''}`)},
+ read:S=>[['B',f2(S.B,2)+' T',S.B>2.5?'warn':''],['ΔE antar garis = μB·B',sci(muB*S.B,2)+' eV'],['Δf = ΔE/h',f2(muB*S.B/4.136e-15/1e9,1)+' GHz'],['μB','5,79×10⁻⁵ eV/T']],
+ fail:S=>S.B>2.8?{ic:'🔥',t:'Kumparan elektromagnet kepanasan!',ex:'Medan sebesar itu butuh arus sangat besar di kumparan sehingga kumparan terlalu panas dan berasap. Pemisahan Zeeman sebanding dengan B, jadi medan sekitar 2 T sudah cukup untuk diukur.'}:null,recover:S=>{S.B=1.5},
+ steps:[{t:'Nyalakan magnet (B > 0,5 T) dan amati tingkat energi yang terpecah.',ok:S=>S.B>0.5,ex:'Energi tambahan U = ml·μB·B memecah tiap tingkat menjadi 2l + 1 sublevel: 3p menjadi 3, 4d menjadi 5.'},
+  {t:'Hitung berapa garis spektrum yang muncul, lalu pilih jawabannya di panel kontrol.',ok:S=>S.ans===3,ex:'Aturan seleksi Δml = 0, ±1. Karena jarak sublevel sama (μB·B), semua transisi bertumpuk menjadi 3 garis: efek Zeeman normal.'},
+  {t:'Atur B sehingga jarak antar garis ΔE = 1,16×10⁻⁴ eV.',ok:S=>Math.abs(S.B-2)<0.02,ex:'B = ΔE/μB = 1,16×10⁻⁴ / 5,79×10⁻⁵ ≈ 2,0 T. Pemisahan Zeeman sebanding dengan kuat medan.'}]}}
+// 6 Sumur kuantum
+{const E1=L=>0.3761/L/L;SIMS[6]={title:'Elektron dalam sumur kuantum',intro:'Sebuah elektron terkurung di sumur potensial tak hingga selebar L. Atur lebar sumur dan bilangan kuantum n, lalu amati fungsi gelombangnya.',
+ controls:[{k:'slider',id:'L',l:'Lebar sumur L',min:.4,max:3,step:.002,fmt:v=>f2(v,3)+' nm'},{k:'slider',id:'n',l:'Bilangan kuantum n',min:1,max:5,step:1,fmt:v=>v},{k:'btns',items:[['psi','Tampilkan ψ'],['p2','Tampilkan |ψ|²']]},{k:'btns',l:'Setelah L jadi setengahnya, energi menjadi…',items:[['k2','2×'],['k4','4×'],['kh','½×']]}],
+ init:S=>{S.L=1;S.n=1;S.show='psi';S.pick=null;S.ans=0;S.Lref=null},act:(S,a)=>{if(a==='psi'||a==='p2')S.show=a;else{S.ans=a;if(a!=='k4'){S.score=Math.max(0,S.score-5);say('Belum tepat (−5). Lihat rumus En ∝ 1/L².')}}},
+ tapXY:(S,x,y)=>{if(x>=60&&x<=400&&y>40&&y<330)S.pick=(x-60)/340},
+ view:S=>{const b=BOX(60,60,340,240);const n=S.n;const f=S.show==='psi'?x=>Math.sin(n*Math.PI*x):x=>Math.sin(n*Math.PI*x)**2;const Y=S.show==='psi'?[-1.2,1.2]:[-.1,1.2];
+   const lv=[1,2,3,4].map(k=>{const e=E1(S.L)*k*k;const y=330-Math.min(1,e/(E1(S.L)*16))*270;return `<line x1="440" y1="${y}" x2="520" y2="${y}" stroke="${k===n?'#ff4f6d':'#55607a'}" stroke-width="${k===n?3:1.5}"/><text x="526" y="${y+4}" font-size="11">n=${k}: ${f2(e,3)} eV</text>`}).join('');
+   return SV(`<rect x="50" y="30" width="10" height="300" fill="#55607a"/><rect x="400" y="30" width="10" height="300" fill="#55607a"/><line x1="60" y1="${my(0,Y,b)}" x2="400" y2="${my(0,Y,b)}" stroke="#bbb"/><text x="60" y="345">0</text><text x="392" y="345">L</text><text x="222" y="345">L/2</text>
+   <polyline points="${pl(rng(0,1,200),f,[0,1],Y,b)}" fill="${S.show==='p2'?'rgba(35,71,214,.15)':'none'}" stroke="#2347d6" stroke-width="3"/><text x="70" y="50" font-weight="700">${S.show==='psi'?'ψ'+n+'(x)':'|ψ'+n+'(x)|²'}  (ketuk grafik untuk menandai posisi)</text>${S.pick!=null?`<line x1="${60+S.pick*340}" y1="40" x2="${60+S.pick*340}" y2="330" stroke="#ff4f6d" stroke-width="2" stroke-dasharray="5 4"/><text x="${64+S.pick*340}" y="325" fill="#d92d4a">x = ${f2(S.pick,2)}L</text>`:''}<text x="440" y="40" font-weight="700">Tingkat energi</text>${lv}`)},
+ read:S=>{const e=E1(S.L);return [['En',f2(e*S.n*S.n,3)+' eV'],['E1',f2(e,3)+' eV'],['Foton 4→2',sci(12*e/4.1357e-15,3)+' Hz'],['Simpul di dalam',String(S.n-1)]]},
+ steps:[{t:'Pilih n = 2, tampilkan |ψ|², lalu ketuk posisi paling mungkin partikel pada grafik.',ok:S=>S.n===2&&S.show==='p2'&&S.pick!=null&&Math.min(Math.abs(S.pick-.25),Math.abs(S.pick-.75))<0.03,ex:'|ψ2|² ∝ sin²(2πx/L) maksimum di x = L/4 dan 3L/4. Di tengah (L/2) ada simpul, peluangnya nol. Soal UAS 2023/24!'},
+  {t:'Atur L supaya transisi n = 4 → 2 memancarkan foton f = 3,43×10¹⁴ Hz.',ok:S=>Math.abs(S.L-1.784)<0.012,ex:'ΔE = 12h²/(8mL²) = hf, sehingga L = √(12h/8mf) ≈ 1,78 nm. Ini soal UAS 2022/23.'},
+  {t:'Kecilkan L menjadi setengahnya (≈ 0,89 nm), lalu jawab: energi menjadi berapa kali?',ok:S=>Math.abs(S.L-.892)<0.02&&S.ans==='k4',ex:'En = n²h²/(8mL²) ∝ 1/L². Lebar setengah membuat energi 4×. Karena itu efek kuantum makin kuat pada struktur kecil (sumur kuantum, quantum dot).'}]}}
+// 7 Pita energi
+{const M={Cu:{Eg:0,n:'Cu'},Si:{Eg:1.1,n:'Si'},Ge:{Eg:.7,n:'Ge'},Intan:{Eg:5.4,n:'Intan'}};const CL={kond:'Konduktor',semi:'Semikonduktor',iso:'Isolator'};const ANS={Cu:'kond',Si:'semi',Ge:'semi',Intan:'iso'};
+ const sig=(m,T)=>m==='Cu'?6e7*300/Math.max(T,30):T<1?0:7e5*Math.exp(-M[m].Eg/(2*8.617e-5*T));
+ SIMS[7]={title:'Pita energi dan konduktivitas',intro:'Tempat sampel di meja ini dilengkapi pemanas dan pengukur konduktivitas σ. Masukkan sampel, atur suhunya, dan lihat elektron melompati celah energi.',
+ tools:[...Object.keys(M).map(k=>({id:'m'+k,n:k,ic:'🧪'})),...Object.entries(CL).map(([id,n])=>({id,n,ic:'🏷️'}))],controls:[{k:'slider',id:'T',l:'Suhu',min:0,max:600,step:1,fmt:v=>v+' K'}],
+ init:S=>{S.m=null;S.T=300;S.cls={};S.tested={}},
+ drop:(S,t,s)=>{if(t[0]==='m'){if(s!=='hold')return 'Sampel dimasukkan ke tempat sampel (kotak bergaris).';S.m=t.slice(1);S.tested[S.m]=1;return `Sampel ${S.m} terpasang.`}if(s.startsWith('c')){S.cls[s.slice(1)]=t;return ANS[s.slice(1)]===t?'Klasifikasi tepat!':'Belum tepat, lihat lagi celah energinya.'}return 'Label klasifikasi diletakkan di kartu bahan di kanan.'},
+ tap:(S,s)=>{if(s==='hold')S.m=null;else delete S.cls[s.slice(1)]},
+ view:S=>{const m=S.m&&M[S.m];const Eg=m?m.Eg:1;const gap=Math.min(150,Eg*40);const vb=270,cbB=vb-gap-14;
+  let dots='';if(m){const sg=sig(S.m,S.T);const ex=S.m==='Cu'?10:sg<=0?0:Math.max(0,Math.min(14,Math.round((Math.log10(sg)+6)*1.4)));
+   for(let i=0;i<18;i++)dots+=`<circle cx="${70+i*14}" cy="${vb+18}" r="4.5" fill="${S.m!=='Cu'&&i<ex?'none':'#2347d6'}" stroke="#2347d6"/>`;for(let i=0;i<ex;i++)dots+=`<circle cx="${80+i*17}" cy="${cbB-14-(i%2)*10}" r="4.5" fill="#2347d6"/>`}
+  const cards=Object.keys(M).map((k,i)=>{const c=S.cls[k];const ok=c===ANS[k];return `<g data-slot="c${k}"><rect x="440" y="${20+i*62}" width="150" height="54" rx="8" fill="${c?(ok?'#e3f7ee':'#fde8ec'):'#fff'}" stroke="${c?(ok?'#12a26b':'#d92d4a'):'#5b2be0'}" stroke-dasharray="${c?'':'4 3'}"/><text x="515" y="${42+i*62}" text-anchor="middle" font-weight="700">${k} ${S.tested[k]?'✓':''}</text><text x="515" y="${62+i*62}" text-anchor="middle" font-size="11">${c?CL[c]:'seret label'}</text></g>`}).join('');
+  return SV(`<g data-slot="hold"><rect x="20" y="20" width="140" height="56" rx="10" fill="${m?'#fff3c4':'#fff'}" stroke="#a86b00" stroke-width="2" stroke-dasharray="${m?'':'5 4'}"/><text x="90" y="44" text-anchor="middle" font-weight="700">${m?'Sampel: '+S.m:'Tempat sampel'}</text><text x="90" y="64" text-anchor="middle" font-size="11">${m?'ketuk untuk melepas':'seret sampel ke sini'}</text></g>
+  <text x="200" y="40" font-weight="700">Diagram pita</text>${m?`<rect x="60" y="${S.m==='Cu'?cbB-40:cbB-40}" width="270" height="40" fill="rgba(255,79,109,.15)" stroke="#ff4f6d"/><text x="335" y="${cbB-16}" font-size="11">pita konduksi</text><rect x="60" y="${vb}" width="270" height="36" fill="rgba(35,71,214,.15)" stroke="#2347d6"/><text x="335" y="${vb+22}" font-size="11">pita valensi</text>${S.m==='Cu'?`<text x="200" y="${vb-6}" text-anchor="middle" font-size="12">pita tumpang tindih / terisi sebagian</text>`:`<line x1="195" y1="${cbB}" x2="195" y2="${vb}" stroke="#55607a" stroke-dasharray="3 3"/><text x="200" y="${(cbB+vb)/2+4}" font-size="12">Eg = ${f2(Eg,1)} eV</text>`}${dots}`:`<text x="200" y="180" text-anchor="middle" fill="#55607a">Masukkan sampel dulu</text>`}${cards}`)},
+ read:S=>{const s=S.m?sig(S.m,S.T):null;return [['Sampel',S.m||'—'],['Suhu',S.T+' K'],['σ (Ω⁻¹m⁻¹)',s==null?'—':s<1e-12?'< 10⁻¹²':sci(s,1),s!=null&&s<1e-5?'warn':''],['Kategori σ',s==null?'—':s>=1e5?'konduktor':s>=1e-5?'semikonduktor':'isolator']]},
+ steps:[{t:'Masukkan sampel Si ke tempat sampel dan dinginkan sampai 0 K.',ok:S=>S.m==='Si'&&S.T<=2,ex:'Pada 0 K pita valensi Si penuh dan pita konduksi kosong, sehingga σ ≈ 0: Si murni bersifat isolator.'},
+  {t:'Panaskan Si ke suhu kamar (300 K) dan amati elektron yang melompati celah.',ok:S=>S.m==='Si'&&S.T>=295&&S.T<=305,ex:'Hanya sekitar 1 dari 10¹⁰ atom menyumbang elektron bebas. Jumlahnya ∝ e^(−Eg/2kT), jadi σ naik tajam bila suhu naik, kebalikan dari logam.'},
+  {t:'Uji juga Cu, Ge, dan Intan, lalu seret label klasifikasi ke kartu tiap bahan.',ok:S=>S.tested.Cu&&S.tested.Ge&&S.tested.Intan&&Object.keys(ANS).every(k=>S.cls[k]===ANS[k]),ex:'Konduktor: pita terisi sebagian (σ ≥ 10⁵). Semikonduktor: Eg ≈ 1 eV (Si 1,1; Ge 0,7). Isolator: Eg besar (intan 5,4 eV), σ < 10⁻⁵ Ω⁻¹m⁻¹.'}]}}
+// 8 Kronig-Penney
+{const f=(P,x)=>P*Math.sin(x)/x+Math.cos(x);const band1=P=>{let x1=null;for(let x=.001;x<=Math.PI;x+=.0005){if(Math.abs(f(P,x))<=1){x1=x;break}}return x1==null?0:Math.PI-x1};
+ SIMS[8]={title:'Simulasi Kronig-Penney',intro:'Komputer lab menampilkan ruas kiri persamaan Kronig-Penney, f(αa) = P·sin(αa)/(αa) + cos(αa). Energi hanya diizinkan bila −1 ≤ f ≤ 1.',
+ controls:[{k:'slider',id:'P',l:'Kekuatan penghalang P',min:0,max:30,step:.05,fmt:v=>f2(v,2)}],init:S=>{S.P=4.71;S.pick=null},
+ tapXY:(S,x,y)=>{if(x>=50&&x<=570)S.pick=(x-50)/520*4*Math.PI},
+ view:S=>{const b=BOX(50,30,520,280),X=[0,4*Math.PI],Y=[-3,6];let sh='';let inb=false,xs=0;const N=800;for(let i=0;i<=N;i++){const x=.001+i/N*(4*Math.PI-.001);const ok=Math.abs(f(S.P,x))<=1;if(ok&&!inb){inb=true;xs=x}if((!ok||i===N)&&inb){inb=false;sh+=`<rect x="${mx(xs,X,b)}" y="${b.y}" width="${mx(x,X,b)-mx(xs,X,b)}" height="${b.h}" fill="rgba(18,162,107,.15)"/>`}}
+  const tk=[1,2,3,4].map(k=>`<text x="${mx(k*Math.PI,X,b)}" y="${b.y+b.h+16}" text-anchor="middle" font-size="11">${k}π</text>`).join('');
+  return SV(`${sh}${axes(b,'αa','f(αa)')}${tk}<line x1="${b.x}" y1="${my(1,Y,b)}" x2="${b.x+b.w}" y2="${my(1,Y,b)}" stroke="#d92d4a" stroke-dasharray="5 4"/><line x1="${b.x}" y1="${my(-1,Y,b)}" x2="${b.x+b.w}" y2="${my(-1,Y,b)}" stroke="#d92d4a" stroke-dasharray="5 4"/><text x="${b.x+b.w-4}" y="${my(1,Y,b)-4}" text-anchor="end" fill="#d92d4a" font-size="11">+1</text><text x="${b.x+b.w-4}" y="${my(-1,Y,b)+14}" text-anchor="end" fill="#d92d4a" font-size="11">−1</text>
+   <polyline points="${pl(rng(.01,4*Math.PI,600),x=>f(S.P,x),X,Y,b)}" fill="none" stroke="#2347d6" stroke-width="2.5"/><text x="${b.x+8}" y="${b.y+16}" font-size="12">Hijau = pita diperkenankan · ketuk grafik untuk menandai</text>${S.pick!=null?`<line x1="${mx(S.pick,X,b)}" y1="${b.y}" x2="${mx(S.pick,X,b)}" y2="${b.y+b.h}" stroke="#ff4f6d" stroke-width="2"/>`:''}`)},
+ read:S=>[['P',f2(S.P,2)],['Lebar pita 1 (dalam αa)',f2(band1(S.P)/Math.PI,3)+'π'],['Ditandai',S.pick==null?'—':'αa = '+f2(S.pick/Math.PI,2)+'π'],['Batas',S.P<0.05?'elektron bebas':S.P>25?'hampir diskrit':'pita & celah']],
+ steps:[{t:'Set P = 0: amati bahwa semua energi diizinkan.',ok:S=>S.P<0.05,ex:'P → 0: cos αa = cos ka sehingga α = k dan E = ħ²k²/2m kontinu, yaitu elektron bebas tanpa celah.'},
+  {t:'Naikkan P sampai lebar pita pertama kurang dari 0,25π.',ok:S=>band1(S.P)/Math.PI<0.25,ex:'Penghalang kuat (P besar) membuat elektron lebih terikat sehingga pita menyempit. Untuk P → ∞, pita menjadi tingkat diskrit αa = nπ seperti sumur tak hingga.'},
+  {t:'Ketuk grafik tepat di tepi atas pita pertama.',ok:S=>S.pick!=null&&Math.abs(S.pick-Math.PI)<0.08*Math.PI,ex:'Tepi pita ada di αa = π, tempat f = −1 sehingga cos ka = −1 dan k = π/a: tepi zona Brillouin, tempat diskontinuitas E(k).'}]}}
+// 9 Doping
+{const V={P:5,As:5,B:3,Ga:3,C:4};const cols=6,rows=4;
+ SIMS[9]={title:'Doping kristal silikon',intro:'Di bawah mikroskop ada kisi silikon (tiap Si punya 4 ikatan kovalen). Tanam atom dopan untuk membuat semikonduktor tipe-N dan tipe-P.',
+ tools:Object.keys(V).map(k=>({id:k,n:`${k} (valensi ${V[k]})`,ic:'⚛️'})),init:S=>{S.d={};S.wasN=false},
+ drop:(S,t,s)=>{S.d[s]=t;return t==='C'?'Karbon bervalensi 4, sama seperti Si.':V[t]===5?`${t} (valensi 5) menjadi donor: elektron ke-5 lepas.`:`${t} (valensi 3) menjadi akseptor: muncul hole.`},tap:(S,s)=>{delete S.d[s]},
+ cnt:S=>{const v=Object.values(S.d);return {D:v.filter(x=>V[x]===5).length,A:v.filter(x=>V[x]===3).length,C:v.filter(x=>x==='C').length}},
+ view:S=>{let g='';const X=i=>70+i*92,Y=j=>50+j*80;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){if(i<cols-1)g+=`<line x1="${X(i)}" y1="${Y(j)-4}" x2="${X(i+1)}" y2="${Y(j)-4}" stroke="#9aa6c4" stroke-width="2"/><line x1="${X(i)}" y1="${Y(j)+4}" x2="${X(i+1)}" y2="${Y(j)+4}" stroke="#9aa6c4" stroke-width="2"/>`;if(j<rows-1)g+=`<line x1="${X(i)-4}" y1="${Y(j)}" x2="${X(i)-4}" y2="${Y(j+1)}" stroke="#9aa6c4" stroke-width="2"/><line x1="${X(i)+4}" y1="${Y(j)}" x2="${X(i)+4}" y2="${Y(j+1)}" stroke="#9aa6c4" stroke-width="2"/>`}
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=`s${i}_${j}`,a=S.d[k];const c=!a?'#c9d4ff':V[a]===5?'#ffb3c0':V[a]===3?'#b8f0d8':'#e6e6e6';
+   g+=`<g data-slot="${k}"><circle cx="${X(i)}" cy="${Y(j)}" r="22" fill="${c}" stroke="#1d2340" stroke-width="1.5"/><text x="${X(i)}" y="${Y(j)+5}" text-anchor="middle" font-weight="700">${a||'Si'}</text></g>`;
+   if(a&&V[a]===5){const t=S.t||performance.now()/1000;const ang=t*3+i;g+=`<circle cx="${X(i)+34*Math.cos(ang)}" cy="${Y(j)+34*Math.sin(ang)}" r="6" fill="#2347d6"/><text x="${X(i)+26}" y="${Y(j)-24}" font-size="11" fill="#2347d6">e⁻</text>`}
+   if(a&&V[a]===3)g+=`<circle cx="${X(i)+46}" cy="${Y(j)}" r="7" fill="#fff" stroke="#12a26b" stroke-width="2.5"/><text x="${X(i)+40}" y="${Y(j)-12}" font-size="11" fill="#12a26b">hole</text>`}
+  return SV(g)},
+ tick:()=>{},
+ read:S=>{const {D,A}=SIMS[9].cnt(S);const tp=D&&!A?'Tipe-N':A&&!D?'Tipe-P':D&&A?'Campuran':'Intrinsik';return [['Donor (valensi 5)',D],['Akseptor (valensi 3)',A],['Jenis bahan',tp],['Pembawa mayoritas',tp==='Tipe-N'?'elektron':tp==='Tipe-P'?'hole':'—']]},
+ steps:[{t:'Buat semikonduktor tipe-N: tanam 2 atom donor ke kisi.',ok:S=>{const c=SIMS[9].cnt(S);if(c.D>=2&&!c.A)S.wasN=true;return c.D>=2&&!c.A},ex:'P atau As bervalensi 5: 4 elektron membentuk ikatan, elektron ke-5 lepas hanya dengan ~0,01 eV (tingkat donor tepat di bawah Ec). Ion donor positif tertinggal, kristal tetap netral.'},
+  {t:'Kembalikan ke Si murni (ketuk dopan), lalu buat tipe-P dengan 2 akseptor.',ok:S=>{const c=SIMS[9].cnt(S);return c.A>=2&&!c.D},ex:'B atau Ga bervalensi 3 hanya membentuk 3 ikatan, sehingga ada satu ikatan kosong (hole) yang bergerak seperti muatan positif. Atom ini disebut akseptor.'},
+  {t:'Tanam satu atom karbon (C). Apakah muncul pembawa muatan baru?',ok:S=>SIMS[9].cnt(S).C>=1,ex:'Karbon segolongan dengan Si (golongan IV, 4 elektron valensi), jadi semua ikatannya lengkap: tidak ada elektron bebas atau hole. Dopan harus dari golongan III atau V.'}]}}
+SIMS[9].tick=(S,dt)=>{};
+// 10 Siklotron
+{const SM={GaAs:.067,X:.041};const f0=(m,B)=>1.602e-19*B/(2*Math.PI*m*9.109e-31)/1e9;
+ SIMS[10]={title:'Resonansi siklotron',intro:'Sampel semikonduktor ditempatkan dalam medan magnet B dan disinari gelombang mikro berfrekuensi f. Saat f sama dengan frekuensi siklotron, serapannya melonjak, dan dari situ massa efektif bisa dihitung.',
+ controls:[{k:'btns',l:'Sampel',items:[['sGaAs','GaAs (m* = 0,067 m0)'],['sX','Sampel X (m* = ?)']]},{k:'slider',id:'B',l:'Medan B',min:0,max:.3,step:.005,fmt:v=>f2(v,3)+' T'},{k:'slider',id:'f',l:'Frekuensi gelombang mikro',min:0,max:150,step:.1,fmt:v=>f2(v,1)+' GHz'},{k:'input',id:'m',l:'Hitung m*/m0 Sampel X:',act:'chk',ph:'0,0…'}],
+ init:S=>{S.s='GaAs';S.B=.05;S.f=10;S.mok=false},act:(S,a)=>{if(a[0]==='s')S.s=a.slice(1);if(a==='chk'){const v=parseNum($('#in_m').value);if(S.s==='X'&&Math.abs(v-.041)/.041<0.05){S.mok=true}else{S.score=Math.max(0,S.score-5);say(S.s!=='X'?'Pilih dulu Sampel X.':'Belum tepat (−5). Gunakan m* = eB/(2πf0) lalu bagi dengan m0 = 9,11×10⁻³¹ kg.')}}},
+ tick:(S,dt)=>{},
+ view:S=>{const m=SM[S.s],F0=f0(m,S.B);const A=f=>F0<0.5?0:1/(1+((f-F0)/(0.03*F0+0.6))**2);const b=BOX(290,40,290,250),X=[0,150],Y=[0,1.1];const a=A(S.f);const ang=(S.t||0)*Math.max(.3,F0/10);
+  return SV(`<circle cx="140" cy="170" r="110" fill="#eef2ff" stroke="#9aa6c4"/><text x="140" y="50" text-anchor="middle" font-size="12">B ⊙ (keluar bidang)</text>${[0,1,2,3,4,5,6,7,8].map(i=>`<text x="${60+(i%3)*80}" y="${110+Math.floor(i/3)*60}" fill="#9aa6c4" font-size="16">⊙</text>`).join('')}<circle cx="140" cy="170" r="60" fill="none" stroke="#2347d6" stroke-dasharray="4 4"/><circle cx="${140+60*Math.cos(ang)}" cy="${170+60*Math.sin(ang)}" r="${8+a*6}" fill="${a>.8?'#ff4f6d':'#2347d6'}"/>
+  ${axes(b,'f (GHz)','serapan')}<polyline points="${pl(rng(0,150,400),A,X,Y,b)}" fill="rgba(255,79,109,.12)" stroke="#ff4f6d" stroke-width="2"/><line x1="${mx(S.f,X,b)}" y1="${b.y}" x2="${mx(S.f,X,b)}" y2="${b.y+b.h}" stroke="#2347d6" stroke-width="2"/><rect x="300" y="300" width="${a*270}" height="18" fill="${a>.9?'#12a26b':'#ffd166'}"/><rect x="300" y="300" width="270" height="18" fill="none" stroke="#55607a"/><text x="300" y="340" font-size="12">Detektor serapan: ${f2(a*100,0)}%</text>`)},
+ read:S=>{const m=SM[S.s],F0=f0(m,S.B);const a=F0<0.5?0:1/(1+((S.f-F0)/(0.03*F0+0.6))**2);return [['Sampel',S.s==='X'?'Sampel X':'GaAs'],['B',f2(S.B,3)+' T'],['f',f2(S.f,1)+' GHz'],['Serapan',f2(a*100,0)+'%',a>.95?'':'warn']]},
+ steps:[{t:'Pilih GaAs, set B = 0,1 T, lalu putar frekuensi sampai serapan maksimum.',ok:S=>S.s==='GaAs'&&Math.abs(S.B-.1)<.003&&Math.abs(S.f-f0(.067,.1))<.8,ex:'Resonansi saat ω = ω0 = eB/m*. Untuk GaAs f0 = eB/(2πm*) ≈ 41,8 GHz.'},
+  {t:'Naikkan B menjadi 0,2 T, lalu cari lagi puncaknya.',ok:S=>S.s==='GaAs'&&Math.abs(S.B-.2)<.003&&Math.abs(S.f-f0(.067,.2))<1,ex:'ω0 sebanding dengan B: medan dua kali lipat membuat puncak pindah ke ≈ 83,6 GHz.'},
+  {t:'Ganti ke Sampel X, set B = 0,1 T, temukan resonansinya, lalu hitung m*/m0.',ok:S=>S.mok,ex:'f0 ≈ 68,3 GHz sehingga m* = eB/(2πf0) = 1,6×10⁻¹⁹ × 0,1/(2π × 6,83×10¹⁰) ≈ 3,7×10⁻³² kg = 0,041 m0.'}]}}
+// 11 Fermi
+{const st=S=>{const kT=8.617e-5*S.T,Nc=2.51e19*(S.T/300)**1.5,Eg=1.12,ni=Nc*Math.exp(-Eg/(2*kT));const ND=S.dop?10**S.lN:0;const n=ND/2+Math.sqrt((ND/2)**2+ni*ni),p=ni*ni/n;const dE=kT*Math.log(n/ni);return {kT,ni,n,p,ND,dE,Eg}};
+ SIMS[11]={title:'Tingkat Fermi dan konsentrasi pembawa',intro:'Sampel Si (Eg = 1,12 eV) berada di kriostat-oven. Atur suhu dan doping donor, lalu amati letak tingkat Fermi EF dan konsentrasi n dan p.',
+ controls:[{k:'slider',id:'T',l:'Suhu',min:100,max:800,step:1,fmt:v=>v+' K'},{k:'btns',items:[['dop','Doping donor: hidup/mati'],['rec','📋 Catat pengukuran']]},{k:'slider',id:'lN',l:'Konsentrasi donor ND',min:14,max:18,step:.05,fmt:v=>'10^'+f2(v,2)+' cm⁻³'}],
+ init:S=>{S.T=300;S.dop=false;S.lN=15;S.r1=false;S.r2=false},act:(S,a)=>{if(a==='dop')S.dop=!S.dop;if(a==='rec'){if(!S.dop&&Math.abs(S.T-300)<=5){S.r1=true;say('Tercatat: intrinsik pada 300 K.')}else if(S.dop&&Math.abs(S.lN-16)<.06&&Math.abs(S.T-300)<=5&&S.r1){S.r2=true;say('Tercatat: ND = 10¹⁶ cm⁻³ pada 300 K.')}else say('Kondisinya belum sesuai langkah praktikum.')}},
+ view:S=>{const q=st(S);const top=60,bot=300,E2y=E=>bot-(E+.15)/(q.Eg+.3)*(bot-top);const Ec=q.Eg,Ev=0,Ei=q.Eg/2,EF=Ei+q.dE;const fx=E=>1/(1+Math.exp((E-EF)/q.kT));
+  const ne=Math.min(16,Math.max(0,Math.round(Math.log10(q.n)-8)));let d='';for(let i=0;i<ne;i++)d+=`<circle cx="${70+i*16}" cy="${E2y(Ec)-12}" r="4.5" fill="#2347d6"/>`;const np=Math.min(16,Math.max(0,Math.round(Math.log10(Math.max(q.p,1))-8)));for(let i=0;i<np;i++)d+=`<circle cx="${70+i*16}" cy="${E2y(Ev)+12}" r="4.5" fill="#fff" stroke="#12a26b" stroke-width="2"/>`;
+  const fb=BOX(400,top,170,bot-top);const fpts=rng(-.15,q.Eg+.15,200).map(E=>`${(fb.x+fx(E)*fb.w).toFixed(1)},${E2y(E).toFixed(1)}`).join(' ');
+  return SV(`<rect x="50" y="${E2y(Ec)-30}" width="300" height="30" fill="rgba(255,79,109,.12)"/><line x1="50" y1="${E2y(Ec)}" x2="350" y2="${E2y(Ec)}" stroke="#ff4f6d" stroke-width="3"/><text x="355" y="${E2y(Ec)+4}">Ec</text><rect x="50" y="${E2y(Ev)}" width="300" height="30" fill="rgba(35,71,214,.12)"/><line x1="50" y1="${E2y(Ev)}" x2="350" y2="${E2y(Ev)}" stroke="#2347d6" stroke-width="3"/><text x="355" y="${E2y(Ev)+4}">Ev</text><line x1="50" y1="${E2y(Ei)}" x2="350" y2="${E2y(Ei)}" stroke="#55607a" stroke-dasharray="4 4"/><text x="355" y="${E2y(Ei)+16}" font-size="11">Ei</text><line x1="50" y1="${E2y(EF)}" x2="350" y2="${E2y(EF)}" stroke="#d97706" stroke-width="3"/><text x="355" y="${E2y(EF)-4}" fill="#d97706" font-weight="700">EF</text>${d}
+  <text x="${fb.x}" y="${top-14}" font-weight="700">f(E) Fermi-Dirac</text><line x1="${fb.x}" y1="${top}" x2="${fb.x}" y2="${bot}" stroke="#55607a"/><line x1="${fb.x+fb.w}" y1="${top}" x2="${fb.x+fb.w}" y2="${bot}" stroke="#ddd"/><text x="${fb.x}" y="${bot+16}" font-size="11">0</text><text x="${fb.x+fb.w}" y="${bot+16}" font-size="11" text-anchor="end">1</text><line x1="${fb.x+fb.w/2}" y1="${top}" x2="${fb.x+fb.w/2}" y2="${bot}" stroke="#ddd" stroke-dasharray="3 3"/><polyline points="${fpts}" fill="none" stroke="#d97706" stroke-width="2.5"/>`)},
+ read:S=>{const q=st(S);return [['ni',sci(q.ni,2)+' cm⁻³'],['n',sci(q.n,2)+' cm⁻³'],['p',sci(q.p,2)+' cm⁻³'],['EF − Ei',(q.dE>=0?'+':'')+f2(q.dE,3)+' eV'],['Doping',S.dop?'ND = '+sci(q.ND,1):'tidak ada']]},
+ steps:[{t:'Tanpa doping pada 300 K, amati letak EF, lalu tekan "Catat pengukuran".',ok:S=>S.r1,ex:'Semikonduktor intrinsik: n = p = ni dan EF tepat di tengah celah (di sini mn* = mp*, jadi ln(Nv/Nc) = 0).'},
+  {t:'Hidupkan doping, set ND = 10¹⁶ cm⁻³ pada 300 K, lalu catat.',ok:S=>S.r2,ex:'n ≈ ND = 10¹⁶ cm⁻³ dan EF naik mendekati Ec. Hukum aksi massa: p = ni²/n turun drastis, menjadi pembawa minoritas.'},
+  {t:'Dengan ND = 10¹⁶, panaskan sampel sampai ni melebihi ND.',ok:S=>{const q=st(S);return S.dop&&Math.abs(S.lN-16)<.06&&q.ni>q.ND},ex:'ni ∝ T^(3/2)·e^(−Eg/2kT) naik sangat cepat. Di atas ~750 K, ni > ND sehingga bahan kembali berperilaku intrinsik dan EF turun lagi ke tengah celah.'}]}}
+// 12 Sambungan p-n
+{const ni=1.5e10,kT=.02585,es=1.04e-12,q=1.6e-19;const st=S=>{const NA=10**S.lA,ND=10**S.lD;const VB=kT*Math.log(NA*ND/ni/ni);const Vt=Math.max(1e-3,VB-S.V);const W=Math.sqrt(2*es/q*(1/NA+1/ND)*Vt);const xn=W*NA/(NA+ND),xp=W*ND/(NA+ND);return {NA,ND,VB,W,xn,xp,Em:q*ND*xn/es,C:es/W}};
+ SIMS[12]={title:'Sambungan p-n',intro:'Sepotong silikon dengan sisi p (akseptor) dan sisi n (donor). Atur konsentrasi doping dan tegangan bias, lalu amati daerah deplesi dan medan listriknya.',
+ controls:[{k:'slider',id:'lA',l:'NA (sisi p)',min:14,max:18,step:.05,fmt:v=>'10^'+f2(v,2)+' cm⁻³'},{k:'slider',id:'lD',l:'ND (sisi n)',min:14,max:18,step:.05,fmt:v=>'10^'+f2(v,2)+' cm⁻³'},{k:'slider',id:'V',l:'Tegangan bias (+ maju, − mundur)',min:-10,max:1,step:.05,fmt:v=>f2(v,2)+' V'},{k:'btns',items:[['rec','📋 Catat VB']]}],
+ init:S=>{S.lA=16;S.lD=16;S.V=0;S.rec=false},act:(S,a)=>{if(a==='rec'){if(Math.abs(S.lA-17)<.06&&Math.abs(S.lD-16)<.06&&Math.abs(S.V)<.03){S.rec=true;say(`Tercatat VB = ${f2(st(S).VB,3)} V.`)}else say('Set NA = 10¹⁷, ND = 10¹⁶, dan bias 0 V dulu.')}},
+ view:S=>{const k=st(S);const sc=Math.min(150,120/Math.max(k.W*1e4,.8));const um=x=>x*1e4*sc;const j=300,L=j-um(k.xp),R=j+um(k.xn);let ions='';
+  for(let x=L+8;x<j-4;x+=16)for(let y=70;y<150;y+=22)ions+=`<text x="${x}" y="${y}" text-anchor="middle" fill="#d92d4a" font-weight="700">−</text>`;for(let x=j+8;x<R-4;x+=16)for(let y=70;y<150;y+=22)ions+=`<text x="${x}" y="${y}" text-anchor="middle" fill="#2347d6" font-weight="700">+</text>`;
+  const eb=BOX(40,200,520,110);const emx=Math.max(k.Em,1);const ey=v=>eb.y+v/emx*eb.h*.9;
+  return SV(`<rect x="20" y="50" width="280" height="110" fill="#ffd9e0"/><rect x="300" y="50" width="280" height="110" fill="#d6e2ff"/><rect x="${L}" y="50" width="${R-L}" height="110" fill="rgba(255,255,255,.75)" stroke="#55607a" stroke-dasharray="4 3"/>${ions}<text x="60" y="40" font-weight="700">sisi p</text><text x="520" y="40" font-weight="700">sisi n</text><text x="${(L+R)/2}" y="178" text-anchor="middle" font-size="12">deplesi W = ${f2(k.W*1e4,3)} μm</text>
+  <text x="40" y="195" font-size="12" font-weight="700">Medan listrik |E(x)|</text><polygon points="${L},${eb.y} ${j},${ey(k.Em)} ${R},${eb.y}" fill="rgba(255,138,61,.3)" stroke="#ff8a3d" stroke-width="2"/><line x1="20" y1="${eb.y}" x2="580" y2="${eb.y}" stroke="#55607a"/><text x="${j}" y="${ey(k.Em)+16}" text-anchor="middle" font-size="11">Emaks</text>${S.V>0.4?`<text x="300" y="25" text-anchor="middle" fill="#d92d4a" font-weight="700">⚠ penghalang hampir hilang</text>`:''}`)},
+ read:S=>{const k=st(S);return [['VB',f2(k.VB,3)+' V'],['Penghalang efektif',f2(k.VB-S.V,3)+' V',S.V>.4?'warn':''],['W = xn + xp',f2(k.W*1e4,3)+' μm'],['xn : xp',f2(k.xn/k.xp,2)],['Emaks',sci(k.Em,2)+' V/cm'],['C',f2(k.C*1e9,2)+' nF/cm²']]},
+ fail:S=>S.V>st(S).VB-.05?{ic:'🔥',t:'Arus maju melonjak!',ex:'Bias maju sebesar VB menghapus penghalang potensial. Arus maju naik secara eksponensial sehingga sambungan sangat panas dan bisa rusak. Di rangkaian nyata, dioda selalu dipasang dengan resistor pembatas arus.'}:null,recover:S=>{S.V=0},
+ steps:[{t:'Set NA = 10¹⁷ dan ND = 10¹⁶ tanpa bias, lalu tekan "Catat VB".',ok:S=>S.rec,ex:'VB = (kT/q)·ln(NA·ND/ni²) ≈ 0,75 V. Deplesi lebih lebar di sisi n karena dopingnya lebih kecil: xn/xp = NA/ND = 10.'},
+  {t:'Beri bias mundur −5 V dan amati deplesi serta kapasitansinya.',ok:S=>S.rec&&S.V<=-4.95,ex:'Penghalang menjadi VB + VR sehingga W ∝ √(VB + VR) melebar sampai ≈ 0,9 μm, dan C = ε/W turun. Prinsip ini dipakai dioda varaktor.'},
+  {t:'Ubah doping supaya deplesi lebih lebar di sisi p (xp > xn).',ok:S=>{const k=st(S);return S.V<=-4.95?k.xp>1.5*k.xn:k.xp>1.5*k.xn},ex:'Muatan kedua sisi harus sama (NA·xp = ND·xn), jadi deplesi selalu lebih lebar di sisi yang dopingnya lebih rendah.'}]}}
+// 13 Rangkaian dioda
+{const T={r220:{n:'Resistor 220 Ω',R:220},r1k:{n:'Resistor 1 kΩ',R:1000},led:{n:'LED merah',d:1.8},si:{n:'Dioda Si',d:.7},zen:{n:'Zener 5,1 V',d:.7,z:5.1},amp:{n:'Amperemeter',R:0},wire:{n:'Kabel',R:0}};
+ const calc=S=>{const s=['a','b','c'].map(k=>S.sl[k]);if(s.some(x=>!x))return {open:true,I:0};const items=s.map(k=>T[k]);const R=items.reduce((a,x)=>a+(x.R||0),0);const diodes=items.filter(x=>x.d);const V=S.V,fw=S.pol>0;
+  let Vd=0;if(fw)Vd=diodes.reduce((a,x)=>a+x.d,0);else{if(diodes.some(x=>!x.z))return {open:false,I:0,block:true,R};Vd=diodes.reduce((a,x)=>a+x.z,0)}
+  if(V<=Vd)return {open:false,I:0,R,Vd};if(R===0)return {open:false,I:Infinity,R,Vd,short:true};return {open:false,I:(V-Vd)/R,R,Vd}};
+ const ic={r220:'▭',r1k:'▭',led:'💡',si:'▷|',zen:'▷|z',amp:'Ⓐ',wire:'—'};
+ SIMS[13]={title:'Rangkaian dioda',intro:'Di papan rangkaian ada baterai yang bisa diatur dan tiga slot kosong yang disusun seri. Rakit komponennya, lalu ukur arusnya dengan amperemeter.',
+ tools:Object.entries(T).map(([id,t])=>({id,n:t.n,ic:ic[id]})),controls:[{k:'slider',id:'V',l:'Tegangan baterai',min:0,max:12,step:.1,fmt:v=>f2(v,1)+' V'},{k:'btns',items:[['pol','🔄 Balik polaritas baterai']]}],
+ init:S=>{S.sl={};S.V=3;S.pol=1;S.iv=[]},act:(S,a)=>{if(a==='pol')S.pol*=-1},
+ drop:(S,t,s)=>{S.sl[s]=t},tap:(S,s)=>{delete S.sl[s]},
+ view:S=>{const c=calc(S);const I=c.I,mA=I*1000;const has=k=>Object.values(S.sl).includes(k);const glow=has('led')&&isFinite(mA)&&mA>0?Math.min(1,mA/20):0;
+  const slot=(k,x,y,w,h)=>{const t=S.sl[k];return `<g data-slot="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${t?'#fff':'rgba(35,71,214,.07)'}" stroke="${t?'#1d2340':'#2347d6'}" stroke-dasharray="${t?'':'5 4'}" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" font-size="18">${t?(t==='led'?`<tspan fill="${glow?'#ff2a2a':'#999'}">●</tspan>`:ic[t]):'+'}</text><text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" font-size="10">${t?T[t].n:'slot '+k.toUpperCase()}</text></g>`};
+  const flow=!c.open&&I>0&&isFinite(I);const dash=flow?`stroke-dasharray="8 8" stroke-dashoffset="${-(S.t||0)*60*S.pol}"`:'';
+  const ivb=BOX(400,230,180,95);const pts=S.iv.map(([v,i])=>`${mx(v,[-12,12],ivb).toFixed(1)},${my(Math.min(i,40),[0,40],ivb).toFixed(1)}`).join(' ');
+  return SV(`<path d="M60 70 H330 V250 H60 Z" fill="none" stroke="#b07a2a" stroke-width="5"/><path d="M60 70 H330 V250 H60 Z" fill="none" stroke="#ffd166" stroke-width="3" ${dash} opacity="${flow?1:0}"/>
+  <rect x="30" y="120" width="60" height="80" rx="8" fill="#2b3566"/><text x="60" y="150" text-anchor="middle" fill="#fff" font-weight="700">${S.pol>0?'+':'−'}</text><text x="60" y="190" text-anchor="middle" fill="#fff" font-weight="700">${S.pol>0?'−':'+'}</text><text x="60" y="172" text-anchor="middle" fill="#ffd166" font-size="12">${f2(S.V,1)} V</text>
+  ${slot('a',140,40,120,62)}${slot('b',300,130,90,62)}${slot('c',140,220,120,62)}${glow?`<circle cx="${S.sl.a==='led'?200:S.sl.b==='led'?345:200}" cy="${S.sl.a==='led'?66:S.sl.b==='led'?156:246}" r="${30+glow*20}" fill="rgba(255,40,40,${.15+glow*.35})"/>`:''}
+  <text x="20" y="320" font-size="11">Arus konvensional searah jarum jam bila kutub atas (+).</text><text x="20" y="338" font-size="11">Dioda/LED terpasang searah arus itu.</text>
+  <text x="400" y="200" font-weight="700" font-size="12">Kurva I–V terekam</text>${axes(ivb,'V','I (mA)')}<line x1="${mx(0,[-12,12],ivb)}" y1="${ivb.y}" x2="${mx(0,[-12,12],ivb)}" y2="${ivb.y+ivb.h}" stroke="#ddd"/>${S.iv.map(([v,i])=>`<circle cx="${mx(v,[-12,12],ivb).toFixed(1)}" cy="${my(Math.min(i,40),[0,40],ivb).toFixed(1)}" r="2.5" fill="#ff4f6d"/>`).join('')}`)},
+ tick:(S,dt)=>{},
+ read:S=>{const c=calc(S);const amp=Object.values(S.sl).includes('amp');const mA=c.I*1000;
+  if(!c.open&&isFinite(mA)){const v=S.V*S.pol;if(!S.iv.some(p=>Math.abs(p[0]-v)<.05))S.iv.push([v,mA]);if(S.iv.length>200)S.iv.shift()}
+  return [['Rangkaian',c.open?'terbuka (slot kosong)':'tertutup',c.open?'warn':''],['Bias dioda',S.pol>0?'maju':'mundur'],['Arus',amp?(c.open?'0 mA':c.block?'≈ 0 (nA)':isFinite(mA)?f2(mA,2)+' mA':'∞!'):'pasang amperemeter',amp&&mA>25?'bad':''],['Hambatan total',c.R!=null?c.R+' Ω':'—']]},
+ fail:S=>{const c=calc(S);const has=k=>Object.values(S.sl).includes(k);if(c.short&&S.V>0)return {ic:'⚡',t:'Korsleting!',ex:'Tanpa resistor, arus hanya dibatasi hambatan kabel yang sangat kecil: I = (V − Vd)/R menjadi sangat besar. Kabel dan dioda panas lalu terbakar. Selalu pasang resistor pembatas arus.'};
+  if(has('led')&&c.I>0.03&&isFinite(c.I))return {ic:'💨',t:'LED terbakar!',ex:`Arus ${f2(c.I*1000,0)} mA melebihi batas aman LED (sekitar 20–30 mA). Gunakan resistor lebih besar atau kurangi tegangan: I = (V − Vd)/R.`}},
+ recover:S=>{S.V=0},
+ steps:[{t:'Rakit LED, resistor 220 Ω, dan amperemeter. Nyalakan LED dengan bias maju.',ok:S=>{const v=Object.values(S.sl);const c=calc(S);return v.includes('led')&&v.includes('r220')&&v.includes('amp')&&S.pol>0&&c.I>0.003},ex:'Bias maju: setelah V melewati tegangan lutut dioda, arus mengalir sebesar I = (V − Vd)/R. Kurva I–V naik tajam di atas tegangan lutut.'},
+  {t:'Balik polaritas baterai dan baca amperemeternya.',ok:S=>{const v=Object.values(S.sl);return v.includes('led')&&v.includes('amp')&&S.pol<0&&!calc(S).open},ex:'Bias mundur: penghalang naik menjadi VB + V, sehingga hanya arus jenuh I0 yang sangat kecil (nA pada Si) mengalir. Dioda menghantar satu arah, karena itu dipakai sebagai penyearah.'},
+  {t:'Ganti LED dengan Zener 5,1 V, pakai bias mundur, dan naikkan tegangan ke 9 V.',ok:S=>{const v=Object.values(S.sl);const c=calc(S);return v.includes('zen')&&!v.includes('led')&&!v.includes('si')&&S.pol<0&&S.V>=8.95&&c.I>0.005},ex:'Zener sengaja bekerja di breakdown bias mundur: tegangannya tetap 5,1 V, dan sisanya jatuh di resistor, I = (9 − 5,1)/220 ≈ 17,7 mA. Inilah penstabil tegangan.'}]}}
+// 14 Tunneling
+{const k0=5.1231;SIMS[14]={title:'Penerowongan kuantum',intro:'Elektron ditembakkan ke penghalang potensial setinggi V0 dan selebar L. Secara klasik elektron dengan E < V0 pasti terpantul, tetapi secara kuantum sebagian bisa menembus.',
+ controls:[{k:'slider',id:'E',l:'Energi elektron E',min:.1,max:3,step:.01,fmt:v=>f2(v,2)+' eV'},{k:'slider',id:'V0',l:'Tinggi penghalang V0',min:.5,max:3,step:.01,fmt:v=>f2(v,2)+' eV'},{k:'slider',id:'L',l:'Lebar penghalang L',min:.05,max:1.5,step:.001,fmt:v=>f2(v,3)+' nm'},{k:'btns',l:'Setelah L dijadikan setengah, T naik sekitar…',items:[['a2','2×'],['a32','32×'],['a1000','1000×']]}],
+ init:S=>{S.E=.5;S.V0=1.5;S.L=.3;S.ans=0;S.L1=null},act:(S,a)=>{S.ans=+a.slice(1);if(S.ans!==32){S.score=Math.max(0,S.score-5);say('Belum tepat (−5). Ingat T ∝ e^(−2κL), jadi T(L/2) = √T(L).')}},
+ calc:S=>{const ab=S.E<S.V0;const ka=ab?k0*Math.sqrt(S.V0-S.E):0;const T1=ab?Math.exp(-2*ka*S.L):1;const r=S.E/S.V0;const T2=ab?Math.min(1,16*r*(1-r)*Math.exp(-2*ka*S.L)):1;return {ab,ka,T1,T2}},
+ tick:(S,dt)=>{},
+ view:S=>{const c=SIMS[14].calc(S);const x0=260,w=Math.min(260,S.L*200),x1=x0+w;const Ey=v=>300-v/3.2*240;const k=k0*Math.sqrt(S.E);const ph=(S.t||0)*6;
+  const amp=60;const wave=[];for(let x=20;x<=580;x+=3){let y;const X=(x-x0)/200;if(x<x0)y=Math.sin(k*(x-x0)/200*1.0*3-ph)*amp*.5;else if(x<=x1)y=c.ab?Math.exp(-c.ka*X)*amp*.5*Math.sin(-ph):Math.sin(k0*Math.sqrt(S.E-S.V0)*X*3-ph)*amp*.5;else y=Math.sqrt(c.T1)*amp*.5*Math.sin(k*(x-x1)/200*3-ph);wave.push(`${x},${(Ey(S.E)-y).toFixed(1)}`)}
+  return SV(`<rect x="${x0}" y="${Ey(S.V0)}" width="${w}" height="${300-Ey(S.V0)}" fill="rgba(91,43,224,.2)" stroke="#5b2be0" stroke-width="2"/><line x1="20" y1="300" x2="580" y2="300" stroke="#55607a"/><text x="${x0+w/2}" y="${Ey(S.V0)-8}" text-anchor="middle" font-size="12">V0 = ${f2(S.V0,2)} eV</text><line x1="20" y1="${Ey(S.E)}" x2="580" y2="${Ey(S.E)}" stroke="#ff8a3d" stroke-dasharray="5 4"/><text x="24" y="${Ey(S.E)-6}" font-size="12" fill="#c2410c">E = ${f2(S.E,2)} eV</text><polyline points="${wave.join(' ')}" fill="none" stroke="#2347d6" stroke-width="2.5"/><text x="${x0+w/2}" y="320" text-anchor="middle" font-size="12">L = ${f2(S.L,3)} nm</text><text x="470" y="30" font-size="12">Gelombang tembus</text><text x="40" y="30" font-size="12">Gelombang datang</text>`)},
+ read:S=>{const c=SIMS[14].calc(S);return [['κ',c.ab?f2(c.ka,3)+' nm⁻¹':'— (E > V0)'],['T ≈ e^(−2κL)',c.ab?f2(c.T1*100,c.T1<.01?3:2)+' %':'≈ 100 %'],['T ≈ 16(E/V0)(1−E/V0)e^(−2κL)',c.ab?f2(c.T2*100,c.T2<.01?3:2)+' %':'—'],['Klasik',S.E<S.V0?'pasti terpantul':'lewat']]},
+ steps:[{t:'Atur E = 1 eV dan V0 = 2 eV, lalu cari lebar L supaya T = e^(−2κL) ≈ 0,1%.',ok:S=>Math.abs(S.E-1)<.006&&Math.abs(S.V0-2)<.006&&Math.abs(S.L-.674)<.01,ex:'κ = √(2m(V0 − E))/ħ = 5,12 nm⁻¹, sehingga L = ln(1000)/(2κ) ≈ 0,674 nm (soal UAS 2022/23). Dengan faktor 16(E/V0)(1 − E/V0), L ≈ 0,81 nm.'},
+  {t:'Kecilkan L menjadi setengahnya (≈ 0,337 nm), lalu jawab: T naik berapa kali?',ok:S=>Math.abs(S.L-.337)<.01&&S.ans===32,ex:'T ∝ e^(−2κL), jadi T(L/2) = √(10⁻³) ≈ 3,2%, naik sekitar 32 kali. Karena itu dioda tunnel butuh daerah deplesi yang sangat tipis (doping sangat tinggi).'},
+  {t:'Naikkan E sampai di atas V0. Apa yang terjadi pada gelombangnya?',ok:S=>S.E>S.V0+.05,ex:'Untuk E > V0 gelombang di dalam penghalang tidak lagi meluruh, melainkan berosilasi, sehingga transmisinya besar. Tetap ada sedikit pantulan, R = ((k1 − k2)/(k1 + k2))².'}]}}
 home();
 }
 </script></body></html>
