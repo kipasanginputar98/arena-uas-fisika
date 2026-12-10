@@ -81,14 +81,17 @@ function renderQ(){
   let html=hud()+`<div class="band"><div class="qc pop" id="qc">${tags(q)}<div class="qt">${q.q}</div>`;
   if(q.sub)html+=q.sub.map((u,j)=>`<div class="sub"><div class="qt"><b>${String.fromCharCode(97+j)}.</b> ${u.q}</div>${body(u,o.sub[j],'s'+j)}</div>`).join('');
   else html+=body(q,o,'');
-  html+=`<div id="hintbox"></div><div id="fb"></div><div class="acts" id="acts"><span class="row">${q.h&&G.mode!=='ujian'?'<button class="btn ghost" id="hintb">Petunjuk (−50% poin)</button>':''}<button class="btn ghost" id="skip">Lewati</button></span><button class="btn" id="go">${q.kp&&!q.sub?'Lihat jawaban ideal':'Periksa'}</button></div></div></div>`;
+  html+=`<div id="hintbox"></div><div id="fb"></div><div class="acts" id="acts"><span class="row">${q.h&&G.mode!=='ujian'?'<button class="btn ghost" id="hintb">Petunjuk (−50% poin)</button>':''}<button class="btn ghost" id="skip">Lewati</button>${G.mode!=='ujian'?'<button class="btn ghost" id="giveup">Menyerah</button>':''}</span><button class="btn" id="go">${q.kp&&!q.sub?'Lihat jawaban ideal':'Periksa'}</button></div></div></div>`;
   $('#app').innerHTML=html;scrollTo(0,0);
   if(G.mode==='ujian'&&G.ans[G.i]!=null)restore(G.ans[G.i]);
   bindQ(q,o)}
 function bindQ(q,o){
   $('#quit').onclick=()=>dialog('Keluar dari permainan? Progres sesi ini tidak dihitung.','Keluar',()=>{clearInterval(timerId);G=null;home()});
   const hb=$('#hintb');if(hb)hb.onclick=()=>{G.hint=true;hb.disabled=true;$('#hintbox').innerHTML=`<div class="hint"><b>Petunjuk:</b> ${q.h}</div>`};
-  $('#skip').onclick=()=>{if(G.mode==='ujian'){G.ans[G.i]=collect(q);G.i++;renderQ()}else grade(q,null,true)};
+  $('#skip').onclick=()=>{if(G.mode==='ujian'){G.ans[G.i]=collect(q);G.i++;renderQ();return}
+    if(G.i>=G.qs.length-1){toast('Ini soal terakhir. Jawab dulu, atau tekan Menyerah untuk melihat jawabannya.');return}
+    const cur=G.qs.splice(G.i,1)[0];cur.ord=prepOrder(q);G.qs.push(cur);toast('Soal dilewati, nanti muncul lagi di akhir.');renderQ()};
+  const gu=$('#giveup');if(gu)gu.onclick=()=>dialog('Menyerah? Jawaban dan pembahasan akan ditampilkan, soal ini dihitung salah.','Lihat jawaban',()=>grade(q,null,true));
   $('#go').onclick=()=>{const a=collect(q);
     if(q.kp&&!q.sub){showIdeal(q,a);return}
     if(G.mode==='ujian'){G.ans[G.i]=a;G.i++;renderQ();return}
