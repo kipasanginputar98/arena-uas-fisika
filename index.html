@@ -132,6 +132,78 @@ textarea.inp{min-height:130px;resize:vertical}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
 @media(max-width:760px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.lat{max-width:220px;grid-row:2}.mrow{grid-template-columns:minmax(0,1fr)}.bars .br{grid-template-columns:minmax(0,1fr) 3.5em}.bars .br .tr{grid-column:1/-1;grid-row:2}.qt{font-size:17px}}
+
+/* ---------- game layer ---------- */
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 28px}
+.gcard{position:relative;overflow:hidden;border:0;border-radius:20px;padding:20px;text-align:left;color:#fff;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.gcard:hover{transform:translateY(-3px)}.gcard:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.gcard.gl{background:linear-gradient(135deg,#5b2be0,#2347d6 60%,#0aa5c9)}
+.gcard.gr{background:linear-gradient(135deg,#ff4f6d,#ff8a3d 70%,#ffc23d)}
+.gcard b{font:700 clamp(20px,2.6vw,26px) Sora,sans-serif;position:relative;max-width:14em}
+.gcard span{position:relative;font-size:14px;opacity:.95;max-width:30ch}
+.gcard svg{position:absolute;right:4px;top:4px;width:120px;height:120px}
+.gcard .badge{position:absolute;left:16px;top:14px;background:rgba(0,0,0,.25);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.dark{background:radial-gradient(120% 90% at 50% 0%,#24306e 0%,#0d1230 60%,#080b1d 100%);color:#eef1ff;min-height:100vh}
+.dark .lede{color:#aab4dc}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px max(4vw,14px)}
+.pill{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.btn.lite{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.stars{color:#ffc23d;letter-spacing:2px}.stars .off{color:rgba(127,127,127,.35)}
+/* lab */
+.lab{position:relative;max-width:1000px;margin:0 auto 30px;border-radius:24px;padding:22px;background:#1b2450;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;border:3px solid #33408a}
+.lab .door{display:flex;gap:8px;align-items:center;font-size:13px;color:#aab4dc;margin:0 0 12px;min-height:72px;padding-left:70px}
+.benches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
+.bench{position:relative;border:0;border-radius:16px;padding:12px 10px 10px;min-height:118px;color:#eef1ff;background:linear-gradient(180deg,#3a4790 0 62%,#26306a 62%);box-shadow:0 6px 0 #121842;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bench .ic{font-size:30px;line-height:1.1}
+.bench .nm{font-weight:700;font-size:13px;line-height:1.2}
+.bench .tp2{font-size:11px;opacity:.75;line-height:1.2}
+.bench .no{position:absolute;left:8px;top:6px;font:700 12px Sora;opacity:.7}
+.bench.open{outline:3px solid #ffd166;box-shadow:0 6px 0 #121842,0 0 24px rgba(255,209,102,.45);animation:glow 1.8s ease-in-out infinite}
+.bench.done{background:linear-gradient(180deg,#2f7d63 0 62%,#1d5444 62%)}
+.bench.lock{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
+@keyframes glow{50%{box-shadow:0 6px 0 #121842,0 0 6px rgba(255,209,102,.2)}}
+.me{position:absolute;width:56px;height:72px;z-index:5;pointer-events:none;transition:left .7s ease-in-out,top .7s ease-in-out}
+.me svg{width:100%;height:100%}.me.walk svg{animation:walk .25s steps(2) infinite}
+@keyframes walk{50%{transform:translateY(-4px) rotate(-3deg)}}
+.vn{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:14px;display:flex;justify-content:center;background:linear-gradient(transparent,rgba(5,8,25,.85) 30%)}
+.vn .box{display:flex;gap:14px;align-items:flex-end;max-width:820px;width:100%;background:#fbf7ec;color:#1d2340;border-radius:20px;padding:16px;border:3px solid #1d2340;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.vn .pf{flex:0 0 96px}.vn .pf svg{width:96px;height:110px}
+.vn .who{font:700 15px Sora;color:#5b2be0}
+.vn .tx{margin:4px 0 10px;font-size:16px;line-height:1.5;min-height:3em}
+.vn ul{margin:6px 0 10px;padding-left:20px;font-size:14px}
+.vn .row{justify-content:flex-end}
+.mhud{background:linear-gradient(135deg,#3b1fa8,#2347d6);color:#fff;padding:12px max(4vw,14px)}
+.mhud .in{max-width:820px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.mhud .pf svg{width:54px;height:62px}
+.mhud .bub{flex:1;background:#fff;color:#1d2340;border-radius:14px;padding:8px 12px;font-size:14px;position:relative;line-height:1.4}
+.mhud .bub:before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.dots{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(29,35,64,.15)}.dots i.d{background:#12a26b}.dots i.x{background:#ff4f6d}.dots i.c{background:#5b2be0}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:820px;margin:0 auto 8px;font-size:13px;opacity:.9}
+.say{display:flex;gap:10px;align-items:flex-start;background:rgba(91,43,224,.08);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.say svg{flex:0 0 40px;width:40px;height:46px}
+.report{background:#fbf7ec;color:#1d2340;border-radius:18px;padding:clamp(16px,3vw,28px);text-align:left;border:2px solid #d9d0b8;box-shadow:0 6px 0 rgba(0,0,0,.25);line-height:1.6}
+.report h3{font-size:20px;margin-bottom:8px}.report b{color:#2a1a7a}
+.endbox{max-width:760px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+.endbox .big{font:800 clamp(32px,6vw,50px) Sora}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kv div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px}.kv b{display:block;font:700 22px Sora}.kv span{font-size:12px;opacity:.8}
+.miss{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;margin:8px 0;text-align:left;font-size:14px}
+.sel2{min-height:48px;border-radius:12px;padding:8px 10px;background:#141b44;color:#fff;border:1px solid #33408a;font:inherit;max-width:100%}
+/* runner */
+.rq{max-width:900px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 14px;font-size:clamp(14px,1.7vw,16px);line-height:1.4}
+.rq .tg{font-size:12px;opacity:.7}
+.rq .leg{display:grid;gap:6px;margin-top:8px}
+.rq .leg div{display:flex;gap:8px;align-items:flex-start;font-size:clamp(13px,1.6vw,15px)}
+.rq .leg b{flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font:800 14px Sora}
+.rq .tbar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}.rq .tbar i{display:block;height:100%;background:#ffd166;width:0}
+.cv{display:block;width:100%;max-width:900px;margin:10px auto 0;border-radius:18px;touch-action:none;background:#0d1230}
+.rctl{display:flex;gap:10px;justify-content:center;margin:10px auto 18px;max-width:900px}
+.rctl button{flex:1;max-width:200px;min-height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:700 20px Sora}
+.rfb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,25,.6);padding:16px}
+.rfb .box{background:#141b44;border:1px solid #33408a;border-radius:18px;padding:18px;max-width:560px;width:100%;max-height:85vh;overflow:auto;color:#eef1ff}
+@media(max-width:760px){.benches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.gcards{grid-template-columns:minmax(0,1fr)}.gcard{min-height:130px}.gcard svg{width:96px;height:96px}.benches{grid-template-columns:repeat(2,minmax(0,1fr))}.vn .pf{flex-basis:64px}.vn .pf svg{width:64px;height:74px}.lab{padding:14px}}
+@media(prefers-reduced-motion:reduce){.bench.open,.me.walk svg{animation:none}.me{transition:none}}
 </style>
 </head>
 <body>
@@ -154,6 +226,36 @@ window.TOPICS=[
 {id:14,n:'Mekanika Kuantum ala UAS',saran:'Kerjakan ulang soal UAS lama: komutator, partikel dalam kotak, potensial tangga/tanggul, osilator harmonik, kecepatan grup.'}
 ];
 window.BANK=[];
+window.MISI={
+1:{alat:'Meja Model Kristal',ic:'🧊',brief:'Selamat datang di lab! Di meja ini ada model bola-dan-batang kristal kubik. Tugasmu: kenali jenis kisi (SC, BCC, FCC), hitung atom per sel, dan cek seberapa rapat atom tersusun.',misi:['Amati sel satuan dan hitung titik kisinya','Bandingkan tetangga terdekat tiap kisi','Hitung fraksi pengepakan'],
+lap:'<p><b>Kristal</b> adalah susunan atom dengan kesetangkupan ruang tinggi. Tiga operasi kesetangkupannya: <b>translasi, rotasi, refleksi</b>. Kristal sempurna (tak berhingga, tanpa cacat) tidak pernah ada di alam.</p><p>Kisi kubik dibagi tiga. Atom sudut dihitung ⅛, atom muka ½, atom pusat 1:</p><ul><li><b>SC</b>: 1 atom per sel, 6 tetangga terdekat pada jarak a, fraksi pengepakan π/6 ≈ 0,52.</li><li><b>BCC</b>: 8×⅛ + 1 = 2 atom, 8 tetangga pada √3a/2, pengepakan π√3/8 ≈ 0,68.</li><li><b>FCC</b>: 8×⅛ + 6×½ = 4 atom, 12 tetangga pada a/√2, pengepakan π√2/6 ≈ 0,74 (paling rapat). Pada FCC diagonal muka √2a = 4R.</li></ul><p>Sel primitif berisi tepat 1 titik kisi. Sel konvensional dipilih karena simetrinya sama dengan kisi. Contoh: NaCl (FCC dengan basis Na-Cl) dan CsCl (Cs di 000, Cl di ½½½, 8 tetangga).</p>'},
+2:{alat:'Meja Gaya Antaratom',ic:'🧲',brief:'Atom-atom bisa saling tarik dan saling tolak. Di meja ini kita ukur kurva energi terhadap jarak atom dan menyelidiki jenis-jenis ikatan.',misi:['Pahami asal gaya tarik dan tolak','Kenali 5 jenis ikatan','Hitung energi ikat kristal ionik'],
+lap:'<p>Gaya <b>tarik</b> berasal dari Coulomb, sedangkan gaya <b>tolak</b> dari larangan Pauli saat awan elektron bertumpuk. Pada jarak kesetimbangan r0 kedua gaya sama dan energi potensial minimum. Kedalaman minimum itu adalah energi ikat (0,1 sampai 7 eV).</p><ul><li><b>Ionik</b> (NaCl): U = λe^(−r/ρ) − αq²/(4πε0r), dengan α tetapan Madelung (NaCl 1,7476; rantai 1D 2 ln 2). Bersifat keras dan larut di air.</li><li><b>Kovalen</b> (intan, Si): berbagi pasangan elektron dengan spin antiparalel, sangat keras.</li><li><b>Logam</b>: ion positif dalam lautan elektron, menghantar listrik dan kalor.</li><li><b>Van der Waals</b>: lemah, E = −A/r⁶ + B/r¹² (Lennard-Jones), titik leleh rendah.</li><li><b>Hidrogen</b>: H dengan N, O, atau F; lebih kuat dari Van der Waals.</li></ul><p>Contoh NaCl: energi ikat ≈ 7,98 eV per pasang ion, cocok dengan teori 7,96 eV.</p>'},
+3:{alat:'Meja Spektroskopi Hidrogen',ic:'🌈',brief:'Lampu hidrogen di meja ini memancarkan garis-garis warna. Model Bohr bisa menjelaskan asal garis itu. Ayo hitung energi, jari-jari orbit, dan panjang gelombangnya!',misi:['Pahami postulat Bohr','Hitung En dan rn','Cocokkan deret spektrum'],
+lap:'<p>Postulat <b>Bohr</b>: gaya Coulomb berperan sebagai gaya sentripetal; momentum sudut terkuantisasi L = nħ; elektron di orbit stasioner tidak memancarkan energi; foton dipancarkan saat elektron pindah tingkat, dengan f = (Ei − Ef)/h.</p><p>Hasilnya: <b>rn = 0,529 n² Å</b> dan <b>En = −13,6/n² eV</b> (E2 = −3,40; E3 = −1,51). Energi ionisasi = 13,6 eV, yaitu limit deret Lyman.</p><p>Deret spektrum 1/λ = R(1/n1² − 1/n2²) dengan R ≈ 1,097×10⁷ m⁻¹: <b>Lyman</b> (ke n = 1, UV), <b>Balmer</b> (ke 2, tampak; Hα 656 nm), <b>Paschen</b> (3), <b>Brackett</b> (4), <b>Pfund</b> (5).</p><p>Keterbatasan: model ini hanya berhasil untuk atom berelektron satu (H, He⁺). Sommerfeld memperluasnya dengan orbit elips.</p>'},
+4:{alat:'Meja Operator Kuantum',ic:'🧮',brief:'Di mekanika kuantum, besaran fisis diwakili operator. Papan tulis di meja ini penuh operator. Tugasmu: uji kelinieran, cari fungsi eigen, dan hitung komutator.',misi:['Kenali operator posisi, momentum, energi','Uji operator linier dan Hermitian','Hitung komutator'],
+lap:'<p>Postulat: setiap besaran teramati diwakili operator, yaitu <b>x̂ = x</b>, <b>p̂ = −iħ∂/∂x</b>, dan <b>Ê = iħ∂/∂t</b>. Energi kinetik menjadi −(ħ²/2m)∇².</p><p><b>Linier</b>: Ô(c1ψ1 + c2ψ2) = c1Ôψ1 + c2Ôψ2. Contohnya d/dx, x³, dan x d/dx linier; ψ², e^ψ, ψ + x, dan λψ* tidak linier.</p><p><b>Eigen</b>: Ôψ = λψ. Contoh d/dx·e^(λx) = λe^(λx); p̂ e^(ikx) = ħk e^(ikx).</p><p><b>Hermitian</b>: ∫ψ1*Âψ2 = ∫(Âψ1)*ψ2. Nilai eigennya real dan fungsi eigennya ortogonal. Semua besaran teramati adalah operator Hermitian.</p><p><b>Komutator</b> [A,B] = AB − BA, dengan [x,p] = iħ, [x²,p] = 2iħx, [x,p²] = 2iħp, dan identitas [AB,C] = A[B,C] + [A,C]B. Momentum sudut: [Lx,Ly] = iħLz dan [L²,Lz] = 0.</p>'},
+5:{alat:'Meja Magnet & Zeeman',ic:'🧭',brief:'Lampu atom diletakkan di antara kutub magnet besar. Saat magnet dinyalakan, satu garis spektrum terpecah! Selidiki kenapa.',misi:['Hitung momen magnet orbital','Hitung energi interaksi U = −μ·B','Jelaskan efek Zeeman dan spin'],
+lap:'<p>Elektron yang mengorbit seperti loop arus: μ = IA = evr/2 = (e/2m)L, arahnya berlawanan dengan L karena muatannya negatif. Satuannya <b>magneton Bohr μB = eħ/2m ≈ 9,27×10⁻²⁴ J/T = 5,79×10⁻⁵ eV/T</b>.</p><p>μz = −μB·ml dan energi dalam medan U = −μ·B = ml·μB·B. Karena ml = −l…+l, satu tingkat terpecah menjadi 2l + 1 tingkat. Inilah <b>efek Zeeman</b>, dengan pemisahan sebanding kuat medan. Aturan seleksi: Δl = ±1 dan Δml = 0, ±1.</p><p>Torsi τ = μ × B membuat L berpresesi dengan <b>frekuensi Larmor</b> ω = eB/2m.</p><p><b>Spin</b>: s = ½, ms = ±½, |S| = √(3/4)ħ, gs = 2, sehingga μz = ∓μB. Pada B = 1,5 T, ΔE = 2μBB memberi f ≈ 4,2×10¹⁰ Hz.</p>'},
+6:{alat:'Meja Gelombang Elektron',ic:'🌊',brief:'Mikroskop elektron di meja ini menunjukkan elektron berperilaku seperti gelombang. Kita pakai persamaan Schrödinger untuk elektron dalam bahan dan sumur kuantum.',misi:['Hitung panjang gelombang de Broglie','Selesaikan sumur potensial tak hingga','Kenali bahan semikonduktor'],
+lap:'<p>De Broglie: <b>λ = h/p</b>, k = 2π/λ. Contoh: elektron dengan v = 10⁶ m/s memiliki k = 8,64×10⁹ m⁻¹, λ = 7,27 Å, E = 2,84 eV. |Ψ|² adalah rapat peluang (Max Born).</p><p>Persamaan Schrödinger bebas waktu: [−(ħ²/2m)∇² + U]Ψ = EΨ. Ψ dan turunannya harus kontinu.</p><p><b>Sumur tak hingga</b> selebar a: Ψn = √(2/a)·sin(nπx/a), <b>En = π²ħ²n²/(2ma²)</b>, dengan n − 1 simpul. Energinya diskrit (terkuantisasi); untuk a = 100 Å, E1 ≈ 3,76 meV.</p><p>Efek kuantum penting pada ukuran kecil (≈ 50 Å): sumur kuantum, kawat kuantum, kotak kuantum (GaAs dalam AlGaAs). Bahan semikonduktor: unsur golongan IV (Si, Ge) dan senyawa III-V (GaAs, InP) serta II-VI (CdTe, ZnS).</p>'},
+7:{alat:'Meja Pita Energi',ic:'📶',brief:'Kenapa tembaga menghantar listrik tetapi kaca tidak? Jawabannya ada di diagram pita energi di layar meja ini.',misi:['Pahami kegagalan elektron bebas','Temukan asal celah energi','Hubungkan pita dengan konduktivitas'],
+lap:'<p>Teori <b>elektron bebas</b> (E = ħ²k²/2m) tidak punya celah, sehingga tidak bisa membedakan konduktor, semikonduktor, dan isolator.</p><p>Dalam kristal, elektron merasakan potensial periodik (<b>elektron hampir bebas</b>). Pada k = ±nπ/a terjadi refleksi Bragg dan terbentuk dua gelombang berdiri: ψ(+) ∝ cos menumpuk di ion (energi rendah), ψ(−) ∝ sin di antara ion (energi tinggi). Selisihnya adalah <b>celah Eg = U</b>. Daerah −π/a ≤ k ≤ π/a disebut zona Brillouin pertama.</p><p><b>Teorema Bloch</b>: ψk = uk(x)e^(ikx) dengan uk periodik. Syarat Born–von Karman memberi k = 2πn/(Na). Kecepatan kelompok vg = (1/ħ)dE/dk.</p><p>Pita penuh atau kosong tidak menghantar (Σv = 0). Konduktor: σ ≥ 10⁵ Ω⁻¹m⁻¹. Semikonduktor: Eg ≈ 1 eV (Si 1,1; Ge 0,7). Isolator: Eg ≈ 6 eV, σ < 10⁻⁵.</p>'},
+8:{alat:'Meja Simulasi Kronig-Penney',ic:'📈',brief:'Komputer di meja ini menjalankan model Kronig-Penney: deretan sumur dan penghalang persegi. Ubah parameter P dan lihat pita energinya berubah.',misi:['Pahami bentuk potensialnya','Uji syarat |ruas kiri| ≤ 1','Analisis limit P → 0 dan P → ∞'],
+lap:'<p>Model <b>Kronig-Penney</b>: V = 0 di 0 < x < a dan V = V0 di penghalang selebar b, periode a + b. Dengan fungsi Bloch ψ = uk e^(ikx) dan syarat kontinuitas, diperoleh 4 persamaan homogen. Determinannya = 0 memberi:</p><p style="text-align:center"><b>P·sin(αa)/(αa) + cos(αa) = cos(ka)</b></p><p>Karena |cos ka| ≤ 1, energi yang membuat ruas kiri lebih dari 1 atau kurang dari −1 adalah <b>pita terlarang</b>.</p><ul><li>Lebar pita diperkenankan bertambah bila energi (αa) naik.</li><li>Pita menyempit bila P (kekuatan ikatan) bertambah.</li><li>P → ∞: tingkat diskrit E = π²ħ²n²/(2ma²), seperti sumur.</li><li>P → 0: elektron bebas E = ħ²k²/2m.</li><li>Diskontinuitas E(k) terjadi di k = nπ/a.</li></ul>'},
+9:{alat:'Meja Doping Semikonduktor',ic:'💎',brief:'Di meja ini ada wafer silikon murni dan botol-botol dopan: fosfor, arsen, boron, galium. Tugasmu: buat semikonduktor tipe-N dan tipe-P!',misi:['Bedakan intrinsik dan ekstrinsik','Pilih dopan untuk tipe-N dan tipe-P','Jelaskan pembawa mayoritas'],
+lap:'<p><b>Intrinsik</b>: semikonduktor murni (Si, Ge) dengan 4 elektron valensi dan 4 ikatan kovalen tetrahedral. Pada 0 K bersifat isolator; pada suhu kamar sebagian ikatan putus dan membentuk pasangan elektron-hole (n = p). Celah: C 6, Si 1,1, Ge 0,7, Sn 0,1 eV.</p><p><b>Ekstrinsik</b> (didoping):</p><ul><li><b>Tipe-N</b>: dopan valensi 5 (P, As, Sb) disebut <b>donor</b>. Elektron kelima mudah lepas karena tingkat donor sekitar 0,01 eV di bawah Ec. Pembawa mayoritasnya elektron.</li><li><b>Tipe-P</b>: dopan valensi 3 (B, Al, Ga, In) disebut <b>akseptor</b>. Ikatan yang kurang satu meninggalkan hole, sehingga pembawa mayoritasnya hole (positif).</li></ul><p>Semikonduktor senyawa memiliki rata-rata 4 elektron valensi: III-V (GaAs, InP), II-VI (CdS, ZnSe), IV-IV (SiC), IV-VI (PbS). Keping tipe-N atau tipe-P saja hanya berfungsi sebagai resistor.</p>'},
+10:{alat:'Meja Resonansi Siklotron',ic:'🌀',brief:'Elektron dalam kristal tidak bergerak seperti elektron bebas. Dengan medan magnet dan gelombang mikro di meja ini, kita ukur massa efektifnya, lalu pelajari statistik pengisian keadaan.',misi:['Turunkan massa efektif dari E(k)','Ukur m* dengan resonansi siklotron','Gunakan distribusi Fermi-Dirac'],
+lap:'<p><b>Massa efektif</b> m* = ħ²/(d²E/dk²), ditentukan oleh lengkungan pita. Pita yang tajam memberi m* kecil. m* bisa anisotropik (tensor) atau negatif (di puncak pita valensi; ditafsirkan sebagai hole positif). Contoh: GaAs me* = 0,067 m0.</p><p><b>Resonansi siklotron</b>: ω0 = eB/m*. Saat frekuensi gelombang = ω0, terjadi serapan sangat kuat, dan dari situ m* diukur.</p><p>Celah <b>langsung</b> (GaAs) cukup memakai foton Eg. Celah <b>tidak langsung</b> (Si) butuh tambahan fonon, sehingga kurang efisien untuk cahaya.</p><p><b>Fermi-Dirac</b>: f(E) = 1/(1 + e^((E−EF)/kT)), dengan f = ½ di E = EF; pada T = 0, f berbentuk tangga. Bila E − EF ≫ kT, f didekati Boltzmann e^(−(E−EF)/kT). Elektron di logam harus memakai statistik kuantum karena rapat dan tak terbedakan.</p>'},
+11:{alat:'Meja Pengukur Konduktivitas',ic:'🌡️',brief:'Sampel semikonduktor dipanaskan di oven kecil sambil diukur konduktivitasnya. Dari data itu kita bisa mencari celah energi, konsentrasi pembawa, dan letak tingkat Fermi.',misi:['Hitung konsentrasi n dan p','Gunakan hukum aksi massa','Tentukan letak EF'],
+lap:'<p>Konsentrasi pembawa (pendekatan Boltzmann):</p><ul><li><b>n = Nc·e^((EF − Ec)/kT)</b>, dengan Nc = 2(2πmn*kT/h²)^(3/2).</li><li><b>p = Nv·e^((Ev − EF)/kT)</b>.</li></ul><p><b>Hukum aksi massa</b>: np = ni² = NcNv·e^(−Eg/kT), tidak bergantung pada EF maupun doping. Contoh: ND = 10¹⁶ dan ni = 1,5×10¹⁰ memberi p = 2,25×10⁴ cm⁻³.</p><p>Konduktivitas intrinsik σ = σ0·e^(−Eg/2kT), naik tajam bila suhu naik. Kemiringan grafik ln σ terhadap 1/T sama dengan −Eg/2k.</p><p>Tingkat Fermi intrinsik EF = (Ec + Ev)/2 + (kT/2)ln(Nv/Nc), hampir di tengah celah. Tipe-n: EF = (ED + Ec)/2 + (kT/2)ln(ND/Nc), naik mendekati Ec bila doping bertambah. Tipe-p: EF turun mendekati Ev.</p>'},
+12:{alat:'Meja Sambungan p-n',ic:'⚡',brief:'Di meja ini sepotong silikon diberi doping p di satu sisi dan n di sisi lain. Lihat apa yang terjadi di perbatasannya: muncul daerah deplesi dan tegangan penghalang!',misi:['Pahami pembentukan daerah deplesi','Hitung tegangan barrier','Hitung lebar deplesi dan kapasitansi'],
+lap:'<p>Elektron berdifusi dari n ke p dan hole dari p ke n, meninggalkan ion donor (+) dan akseptor (−) yang tidak bergerak. Muatan ruang ini membentuk <b>daerah deplesi</b> dan medan yang menghentikan difusi.</p><p><b>Tegangan barrier</b>: VB = (kT/q)·ln(NA·ND/ni²), diturunkan dari kesetimbangan drift-difusi, hubungan Einstein D/μ = kT/q, dan hukum aksi massa. Untuk Si dengan NA = 10¹⁷ dan ND = 10¹⁶, VB ≈ 0,75 V.</p><p>Persamaan Poisson menghasilkan medan berbentuk segitiga (maksimum di sambungan) dan potensial parabolik. Muatan seimbang: ND·dn = NA·dp, sehingga deplesi lebih lebar di sisi yang dopingnya lebih kecil. Lebarnya W = √[(2ε/q)(1/NA + 1/ND)(VB ± V)], biasanya 0,1–1 μm.</p><p><b>Bias maju</b> menurunkan penghalang (VB − V) sehingga arus mengalir. <b>Bias mundur</b> menaikkan penghalang (VB + V); deplesi melebar dan hanya arus jenuh I0 dari pembawa minoritas yang mengalir (Si orde nA, Ge orde mA). Kapasitansi deplesi C = ε/W turun bila bias mundur naik.</p>'},
+13:{alat:'Rak Komponen Dioda',ic:'💡',brief:'Rak terakhir berisi berbagai dioda. Masing-masing punya prinsip kerja khusus. Pasang dioda yang tepat untuk setiap rangkaian!',misi:['Pahami prinsip dioda penyearah','Kenali jenis-jenis dioda','Pilih dioda untuk aplikasi'],
+lap:'<p><b>Dioda</b> (di = dua, ode = elektroda) menghantar arus satu arah: konduktor saat bias maju (lutut ~0,7 V untuk Si), isolator saat bias mundur. Karena itu dioda dipakai sebagai <b>penyearah</b> AC ke DC. Anoda di sisi p, katoda di sisi n.</p><ul><li><b>Zener</b>: bekerja di breakdown bias mundur, untuk penstabil tegangan.</li><li><b>Varaktor</b>: kapasitansi berubah dengan tegangan; dipakai di VCO, VFO, dan tuner.</li><li><b>Tunnel</b>: doping sangat tinggi membuat deplesi tipis sehingga elektron menerowong. Ada daerah resistansi negatif; cocok untuk microwave.</li><li><b>Schottky</b>: sambungan logam–semikonduktor, bukan p-n.</li><li><b>Gunn</b>: hanya tipe N (tiga lapis), resistansi negatif, frekuensi tinggi.</li><li><b>IMPATT</b>: daya dan frekuensi tinggi, dari SiC.</li><li><b>Thyristor</b>: 4 lapis PNPN, saklar dengan gate.</li><li><b>LED</b>: memancarkan cahaya.</li></ul>'},
+14:{alat:'Ruang Ujian Kuantum',ic:'🎓',brief:'Ini ruang khusus: semua alat kuantum ada di sini. Misi-misinya meniru soal UAS tahun-tahun lalu, tetapi lebih menantang. Selesaikan untuk lulus dari lab!',misi:['Partikel dalam kotak dan transisi','Penghalang, tangga potensial, tunneling','Osilator harmonik dan komutator'],
+lap:'<p><b>Partikel dalam kotak</b> (0, a): φn = √(2/a)sin(nπx/a), En = n²h²/(8ma²). Untuk n = 2, posisi paling mungkin di a/4 dan 3a/4, dan ada simpul di a/2. Transisi n_i → n_f memancarkan hf = ΔE.</p><p><b>Tangga potensial</b> E < V0: ψI = Ae^(ikx) + Be^(−ikx), ψII = Ce^(−κx), κ = √(2m(V0 − E))/ħ. Pantulannya total (R = 1), tetapi ada penetrasi sedalam 1/κ. Untuk E > V0: R = ((k1 − k2)/(k1 + k2))².</p><p><b>Tunneling</b>: T ≈ e^(−2κL) (lebih teliti: 16(E/V0)(1 − E/V0)e^(−2κL)). T turun eksponensial terhadap lebar penghalang.</p><p><b>Osilator harmonik</b> keadaan dasar: titik balik x0 = √(ħ/mω); peluang di luar daerah klasik ≈ 16%.</p><p><b>Komutator</b> (p̂ = −iħ d/dx): [x,p] = iħ, [x²,p] = 2iħx, [p²,x] = −2iħp, [x²,p²] = 2ħ² + 4ħ²x d/dx.</p><p><b>Kecepatan kelompok</b> vg = dω/dk. Untuk gelombang air dalam vg = vp/2; untuk elektron bebas vg = 2vp.</p><p>Model atom: Thomson (roti kismis), Rutherford (inti kecil, tetapi tidak stabil secara klasik), Bohr (orbit terkuantisasi).</p>'}
+};
 BANK.push(
 {id:'t1-1',t:1,k:'pg',d:1,q:'Menurut materi, struktur kristal adalah…',o:['Susunan khas atom-atom dalam suatu kristal','Jarak antar sel unit dalam segala arah','Sekumpulan posisi atom yang diukur dari titik kisi','Gugus ruang yang memuat simetri kristal'],a:0,ex:'Struktur kristal = susunan khas atom-atom dalam kristal. Jarak antar sel unit adalah parameter kisi, sekumpulan posisi atom (xi,yi,zi) adalah basis, dan sifat simetri terwadahi dalam gugus ruang.',h:'Yang lain adalah definisi parameter kisi, basis, dan gugus ruang.'},
 {id:'t1-2',t:1,k:'bs',d:1,q:'Kristal sempurna (tak berhingga, tanpa cacat, titik kristal tidak bergerak, dan murni) dapat dijumpai di alam.',a:false,ex:'Salah. Materi menyebut kristal sempurna tidak pernah ada; ia hanya model ideal.'},
@@ -516,7 +618,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const TOP=window.TOPICS, BANK=window.BANK;
 const KIND={pg:'Pilihan ganda',bs:'Benar/Salah',isi:'Isian singkat',essay:'Essay',kasus:'Studi kasus',hitung:'Hitungan multi-langkah',analisis:'Analisis & penerapan',lintas:'Lintas bab',pgk:'PG kompleks',cocok:'Mencocokkan',urut:'Mengurutkan',salah:'Mencari kesalahan',esaipanjang:'Essay panjang'};
 const CX=new Set(['kasus','hitung','analisis','lintas','pgk','cocok','urut','salah','esaipanjang']);
-const MODES={latihan:{n:'Latihan santai',d:'Pembahasan langsung, 5 nyawa'},ujian:{n:'Mode ujian',d:'Timer, dinilai di akhir'},review:{n:'Mode review',d:'Soal yang sering salah'},tantangan:{n:'Mode tantangan',d:'Khusus soal rumit, 3 nyawa'}};
+const MODES={latihan:{n:'Latihan santai',d:'Pembahasan langsung, 5 nyawa'},ujian:{n:'Mode ujian',d:'Timer, dinilai di akhir'},review:{n:'Mode review',d:'Soal yang sering salah'},tantangan:{n:'Mode tantangan',d:'Khusus soal rumit, 3 nyawa'},misi:{n:'Misi Lab',d:'',x:1}};
 const KEY='arenaUasFisika.v1';
 let P=load();
 function blank(){return {xp:0,best:{},stat:{},hist:[],mode:'latihan',examN:30,examMin:100}}
@@ -558,7 +660,7 @@ function examPick(pool,n){ // komposisi mirip UAS: >=50% soal rumit, tersebar to
   const take=(arr,lim)=>{for(const q of arr){if(out.length>=lim)break;if(out.includes(q))continue;const c=byT[q.t]||0;if(c>=Math.ceil(n/6))continue;byT[q.t]=c+1;out.push(q)}};
   take(cx,need);take(bs,n);take(cx,n);take(shuf(pool),n);
   return shuf(out).slice(0,n)}
-function start(mode,topics){
+function start(mode,topics){stopGames();if(mode==='misi'){startMisi(topics[0]);return}
   let pool=pickPool(mode,topics);
   if(!pool.length){toast(mode==='review'?'Belum ada soal yang pernah salah. Main latihan dulu!':'Tidak ada soal untuk pilihan ini.');return}
   let qs;
@@ -572,7 +674,7 @@ function prepOrder(q){const o={};if(q.o)o.o=shuf(q.o.map((_,i)=>i));if(q.ord)o.o
 function tick(){if(!G||G.mode!=='ujian')return;const left=Math.max(0,G.end-Date.now());const el=$('#tm');if(el)el.textContent=fmt(left);if(left<=0){clearInterval(timerId);toast('Waktu habis');finishExam()}}
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 // ---------- render question ----------
-function hud(){const c=G.qs.length,pct=Math.round(G.i/c*100);
+function hud(){if(G.mode==='misi')return misiHud();const c=G.qs.length,pct=Math.round(G.i/c*100);
   return `<div class="hud"><div class="wrap"><span class="it"><small>${esc(MODES[G.mode].n)}</small>${G.i+1}/${c}</span>
   ${G.mode==='ujian'?`<span class="it"><small>Sisa waktu</small><span id="tm">${fmt(G.end-Date.now())}</span></span>`:`<span class="it"><small>Poin</small>${G.score}</span><span class="it"><small>Streak</small>${G.streak}</span>${G.lives<99?`<span class="it hearts" aria-label="${G.lives} nyawa">${'♥'.repeat(G.lives)}</span>`:''}`}
   <button class="btn sm ghost" style="color:#fff;border-color:#fff" id="quit">Keluar</button></div><div class="prog"><i style="width:${pct}%"></i></div></div>`}
@@ -588,7 +690,7 @@ function body(q,o,pre){ // pre = id prefix
 function ordList(arr,pre){return arr.map((x,j)=>`<div class="ord" data-${pre}oi="${j}"><span>${x}</span><button aria-label="Naik" data-${pre}up="${j}">↑</button><button aria-label="Turun" data-${pre}dn="${j}">↓</button></div>`).join('')}
 function tags(q){return `<div class="tags"><span class="tag">${esc(topicName(q.t))}</span><span class="tag ${isCx(q)?'cx':''}">${esc(KIND[q.k])}</span><span class="tag">${'★'.repeat(q.d||2)}</span><span class="tag">${base(q)} poin</span></div>`}
 function renderQ(){
-  if(G.i>=G.qs.length){G.mode==='ujian'?finishExam():finish();return}
+  if(G.i>=G.qs.length){G.mode==='misi'?labReport():G.mode==='ujian'?finishExam():finish();return}
   const {q,ord:o}=G.qs[G.i];G.hint=false;G.cur=q.sub?q.sub.map(()=>null):null;
   let html=hud()+`<div class="band"><div class="qc pop" id="qc">${tags(q)}<div class="qt">${q.q}</div>`;
   if(q.sub)html+=q.sub.map((u,j)=>`<div class="sub"><div class="qt"><b>${String.fromCharCode(97+j)}.</b> ${u.q}</div>${body(u,o.sub[j],'s'+j)}</div>`).join('');
@@ -598,7 +700,7 @@ function renderQ(){
   if(G.mode==='ujian'&&G.ans[G.i]!=null)restore(G.ans[G.i]);
   bindQ(q,o)}
 function bindQ(q,o){
-  $('#quit').onclick=()=>dialog('Keluar dari permainan? Progres sesi ini tidak dihitung.','Keluar',()=>{clearInterval(timerId);G=null;home()});
+  $('#quit').onclick=()=>dialog('Keluar dari permainan? Progres sesi ini tidak dihitung.','Keluar',()=>{clearInterval(timerId);const m=G.mode;G=null;m==='misi'?labMap():home()});
   const hb=$('#hintb');if(hb)hb.onclick=()=>{G.hint=true;hb.disabled=true;$('#hintbox').innerHTML=`<div class="hint"><b>Petunjuk:</b> ${q.h}</div>`};
   $('#skip').onclick=()=>{if(G.mode==='ujian'){G.ans[G.i]=collect(q);G.i++;renderQ();return}
     if(G.i>=G.qs.length-1){toast('Ini soal terakhir. Jawab dulu, atau tekan Menyerah untuk melihat jawabannya.');return}
@@ -648,7 +750,7 @@ function explain(q){let h='';
 function grade(q,a,skipped){const f=skipped?0:check(q,a);applyResult(q,f,a);mark(q,a);
   const cls=f>=1?'ok':f>0?'mid':'no';const ttl=f>=1?pick(['Tepat!','Mantap!','Benar sekali!']):f>0?'Sebagian benar':'Belum tepat';
   $('#fb').innerHTML=`<div class="fb ${cls}"><h3>${ttl} ${G.last?`<small style="font:500 14px Inter">+${G.last} poin</small>`:''}</h3>${explain(q)}</div>`;
-  nextBtn()}
+  if(G.mode==='misi')misiSay(f);nextBtn()}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function applyResult(q,f,a){const s=statOf(q.id);s.last=Date.now();const good=f>=1||(q.kp&&!q.sub&&f>=0.75);if(good)s.r++;else s.w++;
   let pts=Math.round(base(q)*f*(G.hint?0.5:1));
@@ -696,15 +798,15 @@ function lattice(){const P3=(x,y,z)=>[150+x*110-z*55,190-y*110+z*45];const pts=[
   const atom=(c,r,f)=>{const [x,y]=P3(...c);return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity=".55"/>`};
   const all=[...pts.map(p=>[p,15,'#ffffff']),...faces.map(p=>[p,13,'#ff4f6d'])].sort((a,b)=>b[0][2]-a[0][2]);
   return `<svg class="lat" viewBox="0 0 300 300" role="img" aria-label="Sel satuan kubus pusat muka (FCC)"><ellipse cx="150" cy="268" rx="110" ry="14" fill="rgba(0,0,0,.18)"/><g stroke="rgba(255,255,255,.55)" stroke-width="2">${E.join('')}</g>${all.map(a=>atom(...a)).join('')}<text x="150" y="292" text-anchor="middle" fill="#dfe6ff" font-size="12" font-family="Inter">FCC: 8 × ⅛ + 6 × ½ = 4 atom per sel</text></svg>`}
-function home(){clearInterval(timerId);const L=lvl(P.xp),cur=P.xp-lvlXp(L),need=lvlXp(L+1)-lvlXp(L);
+function home(){clearInterval(timerId);stopGames();const L=lvl(P.xp),cur=P.xp-lvlXp(L),need=lvlXp(L+1)-lvlXp(L);
   const tried=Object.values(P.stat);const acc=tried.length?Math.round(tried.reduce((s,x)=>s+x.r,0)/Math.max(1,tried.reduce((s,x)=>s+x.r+x.w,0))*100):0;
   const wrongN=Object.values(P.stat).filter(s=>s.w>0).length;const best=Math.max(0,...Object.values(P.best));
   const prog=t=>{const qs=BANK.filter(q=>q.t===t.id);const seen=qs.filter(q=>P.stat[q.id]&&P.stat[q.id].r>0).length;return Math.round(seen/qs.length*100)};
   const cnt=t=>BANK.filter(q=>q.t===t.id).length,cxc=t=>BANK.filter(q=>q.t===t.id&&isCx(q)).length;
   $('#app').innerHTML=`<div class="hero band"><div class="wrap"><div><h1>Arena UAS Fisika</h1><p>${BANK.length} soal dari 17 file materi dan 3 UAS tahun lalu. Pilih mode, lalu pilih satu topik atau semua materi.</p>
   <div class="stats"><div class="stat"><b>Level ${L}</b><span>${P.xp} XP</span><div class="xpbar"><i style="width:${Math.min(100,cur/need*100)}%"></i></div></div><div class="stat"><b>${best}</b><span>Skor tertinggi</span></div><div class="stat"><b>${acc}%</b><span>Akurasi total</span></div><div class="stat"><b>${wrongN}</b><span>Soal untuk review</span></div></div></div>${lattice()}</div></div>
-  <div class="band"><div class="wrap"><h2>Mode</h2><p class="lede">Soal rumit bernilai 2× poin. Petunjuk memotong poin 50%. Soal yang salah muncul lagi beberapa soal kemudian.</p>
-  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${P.mode===k}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
+  <div class="band"><div class="wrap">${gameCards()}<p class="lede">Soal rumit bernilai 2× poin. Petunjuk memotong poin 50%. Soal yang salah muncul lagi beberapa soal kemudian.</p>
+  <div class="modes">${Object.entries(MODES).filter(([k,m])=>!m.x).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${P.mode===k}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
   <div class="cfg" id="cfg" ${P.mode==='ujian'?'':'hidden'}><label for="en">Jumlah soal</label><select id="en">${[20,30,40].map(n=>`<option ${P.examN==n?'selected':''}>${n}</option>`).join('')}</select><label for="em">Waktu</label><select id="em">${[[60,'60 menit'],[100,'100 menit (seperti UAS)'],[120,'120 menit']].map(([v,l])=>`<option value="${v}" ${P.examMin==v?'selected':''}>${l}</option>`).join('')}</select></div>
   <h2>Topik</h2><p class="lede">Garis biru = bagian soal yang sudah pernah kamu jawab benar.</p>
   <div class="topics"><button class="tp all" data-t="all"><span class="n">∑</span><span><span class="tt">Semua Materi (Mode UAS)</span><br><span class="mm">${BANK.length} soal · ${BANK.filter(isCx).length} soal rumit</span></span></button>
@@ -713,10 +815,176 @@ function home(){clearInterval(timerId);const L=lvl(P.xp),cur=P.xp-lvlXp(L),need=
   document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{P.mode=b.dataset.mode;save();document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cfg').hidden=P.mode!=='ujian'});
   $('#en').onchange=e=>{P.examN=+e.target.value;save()};$('#em').onchange=e=>{P.examMin=+e.target.value;save()};
   document.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{const t=b.dataset.t;start(P.mode,t==='all'?TOP.map(x=>x.id):[+t])});
-  $('#reset').onclick=()=>dialog('Hapus semua progres, XP, skor tertinggi, dan catatan soal salah? Ini tidak bisa dibatalkan.','Reset',()=>{P=blank();save();home();toast('Progres direset')})}
+  bindGameCards();$('#reset').onclick=()=>dialog('Hapus semua progres, XP, skor tertinggi, dan catatan soal salah? Ini tidak bisa dibatalkan.','Reset',()=>{P=blank();save();home();toast('Progres direset')})}
 function dialog(msg,okl,ok){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="box" role="dialog" aria-modal="true"><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="dn">Batal</button><button class="btn" id="dy">${esc(okl)}</button></div></div>`;document.body.appendChild(d);d.querySelector('#dn').onclick=()=>d.remove();d.querySelector('#dy').onclick=()=>{d.remove();ok()};d.querySelector('#dy').focus()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 window.__check=check;window.__parseNum=parseNum;
+
+// ================= GAME LAYER: Misi Lab + Lari Elektron =================
+const MS=window.MISI||{};
+const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ');
+const labS=()=>P.lab||(P.lab={st:{},pos:0,all:false});
+const starsH=n=>`<span class="stars">${[1,2,3].map(i=>i<=n?'★':'<span class="off">★</span>').join('')}</span>`;
+function stopGames(){runStop();document.querySelectorAll('.vn,.rfb').forEach(e=>e.remove())}
+// ---------- karakter ----------
+function meSvg(){return `<svg viewBox="0 0 60 78" aria-hidden="true"><ellipse cx="30" cy="75" rx="16" ry="3" fill="rgba(0,0,0,.3)"/><rect x="21" y="58" width="7" height="16" rx="3" fill="#2b3566"/><rect x="32" y="58" width="7" height="16" rx="3" fill="#2b3566"/><path d="M14 34q0-8 8-8h16q8 0 8 8v26H14z" fill="#fff"/><path d="M30 27v33" stroke="#d6dcef" stroke-width="2"/><path d="M24 27l6 8 6-8" fill="#5b8cff"/><rect x="44" y="40" width="6" height="12" rx="2" fill="#7dffc4" stroke="#1d2340" stroke-width="1.5"/><circle cx="30" cy="16" r="12" fill="#f2c6a0"/><path d="M18 14q2-12 12-12t12 12q-6-5-12-4t-12 4z" fill="#3a2a22"/><rect x="18" y="12" width="24" height="7" rx="3.5" fill="#36b8ff" opacity=".85"/><rect x="21" y="13" width="7" height="5" rx="2" fill="#bfeaff"/><rect x="32" y="13" width="7" height="5" rx="2" fill="#bfeaff"/><path d="M26 23q4 3 8 0" stroke="#7a4a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
+function profSvg(){return `<svg viewBox="0 0 96 110" aria-hidden="true"><path d="M14 110V84q0-16 16-16h36q16 0 16 16v26z" fill="#fff" stroke="#1d2340" stroke-width="2"/><path d="M40 68l8 14 8-14" fill="#ff4f6d"/><path d="M48 70v40" stroke="#d6dcef" stroke-width="2"/><circle cx="48" cy="40" r="24" fill="#f1c9a5" stroke="#1d2340" stroke-width="2"/><circle cx="24" cy="30" r="10" fill="#f4f4f4" stroke="#bbb"/><circle cx="72" cy="30" r="10" fill="#f4f4f4" stroke="#bbb"/><circle cx="30" cy="20" r="9" fill="#f4f4f4" stroke="#bbb"/><circle cx="66" cy="20" r="9" fill="#f4f4f4" stroke="#bbb"/><circle cx="39" cy="40" r="7" fill="#fff" stroke="#1d2340" stroke-width="2.5"/><circle cx="57" cy="40" r="7" fill="#fff" stroke="#1d2340" stroke-width="2.5"/><path d="M46 40h4" stroke="#1d2340" stroke-width="2.5"/><circle cx="39" cy="41" r="2.4" fill="#1d2340"/><circle cx="57" cy="41" r="2.4" fill="#1d2340"/><path d="M36 54q12-6 24 0q-12 4-24 0z" fill="#f4f4f4" stroke="#bbb"/></svg>`}
+// ---------- kartu game di menu ----------
+function gameCards(){const S=labS(),tot=Object.values(S.st).reduce((s,x)=>s+x,0);
+  return `<h2>Main game</h2><p class="lede">Soalnya diambil dari bank soal yang sama, jadi semua progres ikut tercatat.</p><div class="gcards">
+  <button class="gcard gl" id="g-lab"><span class="badge">★ ${tot}/${TOP.length*3}</span>${meSvg()}<b>Misi Lab Fisika</b><span>Jadi asisten lab, kerjakan misi di 14 meja eksperimen, lalu baca laporan materinya.</span></button>
+  <button class="gcard gr" id="g-run"><span class="badge">Rekor ${P.runBest||0}</span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 118 50 20h20l30 98z" fill="rgba(0,0,0,.22)"/><path d="M60 24v94" stroke="#fff" stroke-dasharray="8 8" stroke-width="3" opacity=".6"/><circle cx="60" cy="52" r="11" fill="#ffd166" stroke="#fff" stroke-width="3"/><text x="60" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#7a4a00">B</text></svg><b>Lari Elektron</b><span>Runner 3 jalur. Baca soal, pindah jalur, dan tabrak gerbang jawaban yang benar.</span></button></div><h2>Mode belajar</h2>`}
+function bindGameCards(){const a=$('#g-lab'),b=$('#g-run');if(a)a.onclick=labMap;if(b)b.onclick=runIntro}
+// ================= MISI LAB =================
+const unlocked=id=>{const S=labS();return S.all||id===1||(S.st[id-1]||0)>0||(S.st[id]||0)>0};
+function labMap(){clearInterval(timerId);stopGames();G=null;const S=labS(),tot=Object.values(S.st).reduce((s,x)=>s+x,0);
+  $('#app').innerHTML=`<div class="dark"><div class="topbar"><button class="btn lite" id="lback">← Menu</button><span class="pill">★ ${tot}/${TOP.length*3}</span></div>
+  <div style="padding:0 max(4vw,14px)"><div style="max-width:1000px;margin:0 auto 14px"><h2>Lab Fisika</h2><p class="lede" style="margin-top:6px">Ketuk meja yang menyala untuk berjalan ke sana dan menerima misi dari Prof. Kuanta. Selesaikan misi untuk membuka meja berikutnya.</p></div>
+  <div class="lab" id="lab"><div class="door">🚪 Pintu masuk lab</div><div class="benches">${TOP.map(t=>{const m=MS[t.id]||{},st=S.st[t.id]||0,un=unlocked(t.id);
+    return `<button class="bench ${st?'done':un?'open':'lock'}" data-b="${t.id}" aria-label="Meja ${t.id}: ${esc(m.alat||t.n)}${un?'':' (terkunci)'}"><span class="no">${t.id}</span><span class="ic">${un?m.ic||'🔬':'🔒'}</span><span class="nm">${esc(m.alat||t.n)}</span><span class="tp2">${esc(t.n)}</span>${st?starsH(st):''}</button>`}).join('')}</div>
+  <div class="me" id="me">${meSvg()}</div></div>
+  ${S.all?'':'<p style="text-align:center"><button class="lnk" id="lall" style="color:#aab4dc">Buka semua meja</button></p>'}</div></div>`;
+  scrollTo(0,0);$('#lback').onclick=home;const la=$('#lall');if(la)la.onclick=()=>{S.all=true;save();labMap()};
+  placeMe(S.pos,false);
+  document.querySelectorAll('.bench').forEach(b=>b.onclick=()=>{const id=+b.dataset.b;if(!unlocked(id)){toast('Selesaikan misi di meja '+(id-1)+' dulu.');return}walkTo(id)})}
+function benchXY(id){const lab=$('#lab');if(!lab)return [16,8];if(!id)return [18,10];const b=lab.querySelector(`[data-b="${id}"]`);const L=lab.getBoundingClientRect(),R=b.getBoundingClientRect();return [R.left-L.left+R.width/2-28,R.top-L.top+R.height-50]}
+function placeMe(id,anim){const me=$('#me');if(!me)return;const [x,y]=benchXY(id);if(!anim){me.style.transition='none';me.style.left=x+'px';me.style.top=y+'px';void me.offsetWidth;me.style.transition=''}else{me.style.left=x+'px';me.style.top=y+'px'}}
+function walkTo(id){const S=labS(),me=$('#me');const [x0,y0]=benchXY(S.pos),[x1,y1]=benchXY(id);const d=Math.hypot(x1-x0,y1-y0);const ms=Math.min(1400,Math.max(250,d*2.2));
+  me.style.transitionDuration=ms+'ms';me.classList.add('walk');placeMe(id,true);S.pos=id;save();
+  setTimeout(()=>{me.classList.remove('walk');briefing(id)},ms+60)}
+function vn(html){document.querySelectorAll('.vn').forEach(e=>e.remove());const d=document.createElement('div');d.className='vn';d.innerHTML=`<div class="box" role="dialog" aria-modal="true"><div class="pf">${profSvg()}</div><div style="flex:1;min-width:0"><div class="who">Prof. Kuanta</div>${html}</div></div>`;document.body.appendChild(d);return d}
+function typeText(el,txt,done){let i=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){el.textContent=txt;done&&done();return}
+  const iv=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(iv);done&&done()}},18);el.onclick=()=>{clearInterval(iv);el.textContent=txt;done&&done()}}
+function briefing(id){const m=MS[id]||{},t=TOP.find(x=>x.id===id),st=labS().st[id]||0;
+  const d=vn(`<p class="tx" id="vtx"></p><div id="vmore" hidden><b>Misi di ${esc(m.alat||t.n)}:</b><ul>${(m.misi||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:0 0 10px;font-size:13px;opacity:.75">${misiPick(id).length} langkah · topik ${esc(t.n)}${st?' · rekor '+'★'.repeat(st):''}</p></div><div class="row"><button class="btn ghost" id="vno">Nanti dulu</button><button class="btn" id="vgo">Mulai misi</button></div>`);
+  typeText(d.querySelector('#vtx'),m.brief||'',()=>{d.querySelector('#vmore').hidden=false});
+  d.querySelector('#vno').onclick=()=>d.remove();d.querySelector('#vgo').onclick=()=>{d.remove();startMisi(id)};d.querySelector('#vgo').focus()}
+function misiPick(id){const pool=BANK.filter(q=>q.t===id&&!(q.kp&&!q.sub));const n=id===14?7:6;
+  const cx=shuf(pool.filter(isCx)),bs=shuf(pool.filter(q=>!isCx(q)));const nc=Math.min(cx.length,Math.ceil(n/2));
+  return [...bs.slice(0,n-nc),...cx.slice(0,nc)].slice(0,n).sort((a,b)=>(a.d||2)-(b.d||2)||(isCx(a)-isCx(b)))}
+function startMisi(id){stopGames();const qs=misiPick(id);
+  G={mode:'misi',topics:[id],qs:qs.map(q=>({q,ord:prepOrder(q)})),i:0,score:0,streak:0,maxStreak:0,lives:99,ans:[],res:[],hint:false,done:false,t0:Date.now(),requeued:new Set(),steps:qs.length,first:{}};
+  renderQ()}
+const HOW={pg:'Pilih satu jawaban yang paling tepat.',bs:'Tentukan apakah pernyataan ini benar atau salah.',isi:'Ketik jawaban singkatmu di kotak.',essay:'Tulis jawabanmu, lalu bandingkan dengan jawaban ideal.',kasus:'Kerjakan tiap bagian kasus secara berurutan.',hitung:'Hitung langkah demi langkah, lalu ketik angka akhirnya saja.',analisis:'Pikirkan alasannya dulu, baru pilih jawaban.',lintas:'Hubungkan konsep dari dua bab, lalu pilih.',pgk:'Centang SEMUA pilihan yang benar, bisa lebih dari satu.',cocok:'Pasangkan tiap item kiri dengan pasangan kanannya.',urut:'Susun langkahnya dengan tombol panah naik/turun.',salah:'Teliti tiap pernyataan, lalu cari yang keliru.',esaipanjang:'Tulis jawaban lengkap, lalu nilai sendiri dengan rubrik.'};
+function misiHud(){const id=G.topics[0],m=MS[id]||{},q=G.qs[G.i].q;const st=Math.min(G.i,G.steps-1);const goal=(m.misi||[])[Math.min((m.misi||[]).length-1,Math.floor(st/G.steps*(m.misi||[1]).length))]||'';
+  const dots=Array.from({length:G.steps},(_,j)=>{const r=G.res[j];return `<i class="${j<G.res.length?(r.f>=1?'d':'x'):j===G.res.length?'c':''}"></i>`}).join('');
+  return `<div class="mhud"><div class="mtop"><span>${m.ic||'🔬'} Meja ${id} · ${esc(m.alat||'')}</span><span>Langkah ${Math.min(G.i+1,G.qs.length)}/${G.qs.length} <button class="btn sm lite" id="quit" style="margin-left:8px">Keluar</button></span></div>
+  <div class="in"><div class="pf">${profSvg()}</div><div class="bub"><b>Tujuan: ${esc(goal)}</b><br>Petunjuk: ${HOW[q.k]||'Jawab soal berikut.'}${q.h?' Butuh bantuan? Tekan tombol Petunjuk.':''}<div class="dots">${dots}</div></div></div></div>`}
+function misiSay(f){const fb=$('#fb .fb');if(!fb)return;const L=f>=1?['Tepat sekali! Lihat penjelasannya supaya makin paham.','Bagus! Ini alasan fisikanya:','Hasil eksperimenmu benar. Perhatikan konsep berikut:']:f>0?['Hampir! Sebagian sudah benar. Perhatikan bagian yang terlewat:']:['Tidak apa-apa, eksperimen kadang gagal. Pelajari penjelasan ini, nanti soal ini kuulang.','Hmm, belum tepat. Baca penjelasannya pelan-pelan ya.'];
+  fb.insertAdjacentHTML('afterbegin',`<div class="say">${profSvg()}<div><b>Prof. Kuanta:</b> ${pick(L)}</div></div>`)}
+function labReport(){const id=G.topics[0],m=MS[id]||{},t=TOP.find(x=>x.id===id);const R=G.res;const firstTry={};R.forEach(r=>{if(!(r.id in firstTry))firstTry[r.id]=r.f});
+  const vals=Object.values(firstTry),acc=vals.length?vals.reduce((s,x)=>s+x,0)/vals.length:0;const st=acc>=0.85?3:acc>=0.6?2:acc>=0.4?1:0;
+  const S=labS(),prev=S.st[id]||0;if(st>prev)S.st[id]=st;const bonus=st*30;const fail=!st;P.xp+=bonus;
+  const bk='misi:'+id;if(G.score>(P.best[bk]||0))P.best[bk]=G.score;P.hist.unshift({d:Date.now(),m:'misi',s:G.score,p:Math.round(acc*100)});P.hist=P.hist.slice(0,30);save();
+  const next=TOP.find(x=>x.id===id+1);const firstClear=!prev&&st>0;
+  $('#app').innerHTML=`<div class="dark"><div class="endbox"><p style="margin:0;opacity:.8">${m.ic||''} Meja ${id} · ${esc(m.alat||'')}</p><div class="big">${fail?'Misi belum lulus':'Misi selesai!'}</div><div style="font-size:28px">${starsH(st)}</div>
+  <p class="lede">Benar di percobaan pertama: ${Math.round(acc*100)}% · +${G.score+bonus} XP${fail?' · butuh minimal 40% benar untuk membuka meja berikutnya':firstClear&&next?` · Meja ${id+1} terbuka!`:''}</p>
+  <div class="vnin" style="display:flex;gap:12px;align-items:flex-end;text-align:left;margin:16px 0"><div style="flex:0 0 80px">${profSvg()}</div><div class="report" style="flex:1;padding:12px 16px"><b>Prof. Kuanta:</b> ${fail?'Belum lulus, tapi tidak apa-apa. Baca laporan materi di bawah ini dulu, lalu coba lagi.':st===3?'Luar biasa! Kamu menguasai meja ini.':st===2?'Kerja bagus! Baca laporan ini untuk menutup celah pemahamanmu.':'Misi selesai, tapi masih banyak yang perlu diperkuat. Baca laporan ini, lalu ulangi misinya.'}</div></div>
+  <div class="report"><h3>📋 Laporan Misi: ${esc(t.n)}</h3>${m.lap||''}</div>
+  <div class="row" style="justify-content:center;margin-top:18px"><button class="btn lite" id="rlab">Kembali ke lab</button><button class="btn lite" id="ran">Analisis jawaban</button><button class="btn lite" id="rre">Ulangi misi</button>${next&&unlocked(id+1)?`<button class="btn" id="rnx">Meja ${id+1} →</button>`:''}</div></div></div>`;
+  scrollTo(0,0);$('#rlab').onclick=labMap;$('#ran').onclick=()=>finish();$('#rre').onclick=()=>startMisi(id);const nx=$('#rnx');if(nx)nx.onclick=()=>{labMap();setTimeout(()=>walkTo(id+1),300)}}
+// ================= LARI ELEKTRON (runner) =================
+const LC=['#3b82f6','#ff8a3d','#12b886'];
+function runOpts(q){if(typeof q.a==='boolean')return [{t:'Benar',c:q.a===true},{t:'Salah',c:q.a===false}];
+  const wrong=shuf(q.o.map((o,i)=>i).filter(i=>i!==q.a&&strip(q.o[i]).length<=110)).slice(0,2);return shuf([q.a,...wrong]).map(i=>({t:q.o[i],c:i===q.a}))}
+const runOk=q=>(typeof q.a==='boolean'||(q.o&&!Array.isArray(q.a)&&q.o.length>=2&&strip(q.o[q.a]).length<=110&&q.o.filter((o,i)=>i!==q.a&&strip(o).length<=110).length>=Math.min(2,q.o.length-1)))&&strip(q.q).length<=340&&!/<pre/.test(q.q);
+let R=null;
+window.__R=()=>R;function runStop(){if(R){cancelAnimationFrame(R.raf);R.dead=true;R=null}}
+function runIntro(){stopGames();G=null;const cnt=t=>BANK.filter(q=>runOk(q)&&(t==='all'||q.t==t)).length;
+  $('#app').innerHTML=`<div class="dark"><div class="topbar"><button class="btn lite" id="rback">← Menu</button><span class="pill">Rekor ${P.runBest||0}</span></div><div class="endbox">
+  <svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><path d="M10 118 48 14h24l38 104z" fill="#26306a"/><path d="M40 118 54 14M80 118 66 14" stroke="#fff" stroke-dasharray="6 7" stroke-width="2" opacity=".5"/><rect x="26" y="40" width="20" height="24" rx="6" fill="${LC[0]}"/><rect x="50" y="40" width="20" height="24" rx="6" fill="${LC[1]}"/><rect x="74" y="40" width="20" height="24" rx="6" fill="${LC[2]}"/><text x="36" y="57" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">A</text><text x="60" y="57" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">B</text><text x="84" y="57" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">C</text><circle cx="60" cy="98" r="9" fill="#ffd166"/></svg>
+  <h2>Lari Elektron</h2><p class="lede">Kamu berlari di 3 jalur. Soal muncul di atas dengan pilihan A, B, C, lalu gerbang berwarna datang di tiap jalur. <b>Pindah ke jalur jawaban yang benar dan tabrak gerbangnya.</b> Di sela soal, kumpulkan koin ⚛ dan hindari tembok. Salah gerbang atau menabrak tembok mengurangi nyawa. Kecepatan naik setiap kali jawabanmu benar.</p>
+  <p class="lede" style="font-size:14px">Kontrol: ← → atau A/D, geser layar ke kiri/kanan, ketuk sisi kiri/kanan arena, atau tombol ◀ ▶. Spasi untuk jeda.</p>
+  <select class="sel2" id="rtp"><option value="all">Semua topik (${cnt('all')} soal)</option>${TOP.map(t=>`<option value="${t.id}">${t.id}. ${esc(t.n)} (${cnt(t.id)})</option>`).join('')}</select>
+  <div style="margin-top:16px"><button class="btn" id="rgo" style="min-width:200px">Mulai lari!</button></div></div></div>`;
+  $('#rback').onclick=home;$('#rgo').onclick=()=>runStart($('#rtp').value)}
+function runStart(tv){stopGames();const pool=shuf(BANK.filter(q=>runOk(q)&&(tv==='all'||q.t==tv)));if(!pool.length){toast('Tidak ada soal untuk topik ini.');return}
+  $('#app').innerHTML=`<div class="dark"><div class="topbar"><button class="btn sm lite" id="rq">Selesai</button><span class="pill">Skor <b id="rsc">0</b></span><span class="pill">⚛ <b id="rco">0</b></span><span class="pill" id="rlv">❤❤❤</span><button class="btn sm lite" id="rpz">Jeda</button></div>
+  <div style="padding:0 max(3vw,10px)"><div class="rq" id="rqb"><span class="tg">Bersiap…</span><div>Kumpulkan koin dulu. Soal pertama segera datang!</div></div><canvas class="cv" id="cv"></canvas>
+  <div class="rctl"><button id="rl" aria-label="Pindah kiri">◀</button><button id="rr" aria-label="Pindah kanan">▶</button></div></div></div>`;
+  const cv=$('#cv');R={tv,pool,pi:0,score:0,coins:0,lives:3,right:0,total:0,streak:0,best:0,log:[],lane:1,px:1,v:13,dist:0,objs:[],phase:'run',next:2.2,q:null,opts:null,gateZ:0,gateT:0,last:performance.now(),raf:0,paused:false,shake:0,flash:0,fcol:'',hitT:0,cv,ctx:cv.getContext('2d'),fx:[]};
+  runSize();$('#rq').onclick=runOver;$('#rpz').onclick=runPause;$('#rl').onclick=()=>runMove(-1);$('#rr').onclick=()=>runMove(1);
+  let sx=null;cv.addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY]});cv.addEventListener('pointerup',e=>{if(!sx)return;const dx=e.clientX-sx[0];if(Math.abs(dx)>30)runMove(dx>0?1:-1);else{const r=cv.getBoundingClientRect();runMove(e.clientX-r.left<r.width/2?-1:1)}sx=null});
+  R.raf=requestAnimationFrame(runTick)}
+function runSize(){if(!R)return;const cv=R.cv,dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=Math.round(Math.min(innerHeight*0.5,w*0.75,520));cv.style.height=h+'px';cv.width=w*dpr;cv.height=h*dpr;R.ctx.setTransform(dpr,0,0,dpr,0,0);R.W=w;R.H=h}
+addEventListener('resize',()=>runSize());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&R&&!R.paused)runPause()});
+document.addEventListener('keydown',e=>{if(!R)return;const k=e.key;
+  if(document.querySelector('.rfb')){if(k==='Enter'||k===' '){e.preventDefault();const b=document.querySelector('.rfb .btn');b&&b.click()}return}
+  if(k==='ArrowLeft'||k==='a'||k==='A'){e.preventDefault();runMove(-1)}else if(k==='ArrowRight'||k==='d'||k==='D'){e.preventDefault();runMove(1)}else if(k===' '||k==='Escape'||k==='p'){e.preventDefault();runPause()}});
+function runMove(d){if(!R||R.paused)return;R.lane=Math.max(0,Math.min(2,R.lane+d))}
+function runPause(){if(!R)return;if(R.paused)return;R.paused=true;runModal(`<h3>Jeda</h3><p class="lede">Tarik napas dulu.</p><div class="row" style="justify-content:flex-end"><button class="btn lite" id="pq">Selesai</button><button class="btn" id="pgo">Lanjut lari</button></div>`,b=>{b.querySelector('#pq').onclick=()=>{b.remove();runOver()};b.querySelector('#pgo').onclick=()=>{b.remove();runResume()}})}
+function runResume(){if(!R)return;R.paused=false;R.last=performance.now();R.raf=requestAnimationFrame(runTick)}
+function runModal(html,bind){const b=document.createElement('div');b.className='rfb';b.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(b);bind(b);const f=b.querySelector('.btn:last-child');f&&f.focus()}
+function runHud(){if(!R)return;$('#rsc').textContent=R.score;$('#rco').textContent=R.coins;$('#rlv').textContent='❤'.repeat(R.lives)+'♡'.repeat(Math.max(0,3-R.lives))}
+function runQuestion(){const q=R.pool[R.pi++%R.pool.length];if(R.pi%R.pool.length===0)R.pool=shuf(R.pool);R.q=q;R.opts=runOpts(q);
+  const len=strip(q.q).length+R.opts.reduce((s,o)=>s+strip(o.t).length,0);const read=Math.max(6,Math.min(18,4+len/26))*Math.max(0.7,1-R.right*0.02);
+  R.gateZ=R.v*read;R.gateT=read;R.gateT0=read;R.phase='gate';
+  const lanes=R.opts.length===2?[0,2]:[0,1,2];R.gl=lanes;
+  $('#rqb').innerHTML=`<span class="tg">${esc(topicName(q.t))} · ${KIND[q.k]}</span><div>${q.q}</div><div class="leg">${R.opts.map((o,j)=>`<div><b style="background:${LC[lanes[j]]}">${'ABC'[lanes[j]]}</b><span>${o.t}</span></div>`).join('')}${lanes.length===2?`<div style="opacity:.7"><b style="background:#555">B</b><span>Jalur tengah: tembok, jangan ke sini!</span></div>`:''}</div><div class="tbar"><i id="rtb"></i></div>`}
+function spawnFiller(){const lane=Math.floor(Math.random()*3);const z0=R.v*3.2;
+  if(Math.random()<0.55){for(let k=0;k<5;k++)R.objs.push({type:'coin',lane,z:z0+k*2.2})}
+  else{R.objs.push({type:'wall',lane,z:z0});const l2=(lane+1+Math.floor(Math.random()*2))%3;for(let k=0;k<4;k++)R.objs.push({type:'coin',lane:l2,z:z0+3+k*2.2})}}
+function runTick(ts){if(!R||R.paused||R.dead)return;const dt=Math.max(0,Math.min(0.05,(ts-R.last)/1000));R.last=ts;
+  R.px+=(R.lane-R.px)*Math.min(1,dt*14);R.dist+=R.v*dt;
+  for(const o of R.objs)o.z-=R.v*dt;
+  if(R.phase==='run'){R.next-=dt;if(R.next<=0){if(Math.random()<0.6&&R.fill<2){spawnFiller();R.fill=(R.fill||0)+1;R.next=1.4}else{R.fill=0;runQuestion()}}}
+  else if(R.phase==='gate'){R.gateZ-=R.v*dt;R.gateT-=dt;const tb=$('#rtb');if(tb)tb.style.width=Math.min(100,(1-R.gateT/R.gateT0)*100)+'%';if(R.gateZ<=0.4){runGate();if(!R)return}}
+  const pl=Math.round(R.px);
+  for(const o of R.objs){if(o.hit||o.z>0.6||o.z<-1)continue;if(o.lane!==pl)continue;o.hit=true;
+    if(o.type==='coin'){R.coins++;R.score+=2;R.fx.push({t:'+2',x:o.lane,a:0,c:'#ffd166'});runHud()}
+    else if(o.type==='wall'){R.lives--;R.streak=0;R.shake=0.4;R.flash=0.35;R.fcol='255,79,109';R.fx.push({t:'Aduh!',x:o.lane,a:0,c:'#ff7d93'});runHud();if(R.lives<=0){runDraw();setTimeout(runOver,400);R.paused=true;return}}}
+  R.objs=R.objs.filter(o=>o.z>-2&&!(o.hit&&o.type==='coin'));
+  R.shake=Math.max(0,R.shake-dt);R.flash=Math.max(0,R.flash-dt);R.fx.forEach(f=>f.a+=dt);R.fx=R.fx.filter(f=>f.a<0.9);
+  runDraw();R.raf=requestAnimationFrame(runTick)}
+function runGate(){const q=R.q,lanes=R.gl,pl=Math.round(R.px);const j=lanes.indexOf(pl);const ok=j>=0&&R.opts[j].c;const ci=R.opts.findIndex(o=>o.c);
+  R.total++;const st=statOf(q.id);st.last=Date.now();R.phase='run';R.next=1.6;R.fill=0;R.q=null;
+  if(ok){st.r++;R.right++;R.streak++;R.best=Math.max(R.best,R.streak);const pts=Math.round((20+Math.round(R.v))*(1+Math.min(R.streak-1,8)*0.15));R.score+=pts;P.xp+=pts;R.v=Math.min(30,R.v+0.6);
+    R.flash=0.35;R.fcol='63,214,154';R.fx.push({t:'BENAR +'+pts,x:pl,a:0,c:'#7dffc4',big:1});for(let k=0;k<4;k++)R.objs.push({type:'coin',lane:pl,z:4+k*2.2});R.log.push({q,ok:true});save();runHud();
+    $('#rqb').innerHTML=`<span class="tg">Mantap! Streak ${R.streak}</span><div><b>Benar:</b> ${R.opts[ci].t}</div>`}
+  else{st.w++;R.lives--;R.streak=0;R.shake=0.5;R.flash=0.4;R.fcol='255,79,109';R.log.push({q,ok:false});save();runHud();R.paused=true;runDraw();
+    runModal(`<h3 style="color:#ff9fb1">${j<0?'Kamu menabrak tembok!':'Gerbang salah!'}</h3><p style="margin:6px 0"><b>Jawaban benar (${'ABC'[lanes[ci]]}):</b> ${R.opts[ci].t}</p>${q.ex?`<div style="opacity:.9;font-size:14px">${q.ex}</div>`:''}<p class="lede" style="font-size:13px;margin:10px 0 0">Nyawa tersisa: ${R.lives}</p><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="rn">${R.lives<=0?'Lihat hasil':'Lanjut lari'}</button></div>`,b=>{b.querySelector('#rn').onclick=()=>{b.remove();if(!R)return;if(R.lives<=0)runOver();else{$('#rqb').innerHTML='<span class="tg">Lanjut…</span><div>Soal berikutnya segera datang.</div>';runResume()}}})}}
+function proj(lane,z){const {W,H}=R;const hy=H*0.2,by=H*0.97;const s=7/(7+Math.max(-0.9,z));const y=hy+(by-hy)*s;const x=W/2+(lane-1)*W*0.27*s;return [x,y,s]}
+function runDraw(){const c=R.ctx,{W,H}=R;c.save();if(R.shake>0)c.translate((Math.random()-.5)*14*R.shake/0.5,(Math.random()-.5)*8*R.shake/0.5);
+  const sky=c.createLinearGradient(0,0,0,H*0.2);sky.addColorStop(0,'#1b2470');sky.addColorStop(1,'#3b2a8a');c.fillStyle=sky;c.fillRect(-20,-20,W+40,H*0.2+20);
+  c.fillStyle='#120f33';c.fillRect(-20,H*0.2,W+40,H);
+  // gedung lab di kejauhan
+  c.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<9;i++){const bw=W/9,bh=H*(0.05+((i*37)%5)*0.02);c.fillRect(i*bw+4,H*0.2-bh,bw-8,bh)}
+  // jalan
+  const [lx0,yb]=proj(-0.55,-0.9),[rx0]=proj(2.55,-0.9),[lx1,yh]=proj(-0.55,200),[rx1]=proj(2.55,200);
+  c.fillStyle='#26306a';c.beginPath();c.moveTo(lx0,yb);c.lineTo(rx0,yb);c.lineTo(rx1,yh);c.lineTo(lx1,yh);c.fill();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;for(const b of[0.5,1.5]){c.setLineDash([]);const off=(R.dist%6);c.beginPath();for(let z=-off;z<120;z+=6){const [x1,y1]=proj(b,z),[x2,y2]=proj(b,z+3);c.moveTo(x1,y1);c.lineTo(x2,y2)}c.stroke()}
+  c.strokeStyle='rgba(111,140,255,.6)';c.lineWidth=3;c.beginPath();c.moveTo(lx0,yb);c.lineTo(lx1,yh);c.moveTo(rx0,yb);c.lineTo(rx1,yh);c.stroke();
+  // objek (jauh dulu)
+  const items=R.objs.filter(o=>!o.hit||o.type==='wall').map(o=>({...o}));
+  if(R.phase==='gate'&&R.q)R.gl.forEach((ln,j)=>items.push({type:'gate',lane:ln,z:R.gateZ,j}));
+  if(R.phase==='gate'&&R.q&&R.gl.length===2)items.push({type:'wall',lane:1,z:R.gateZ});
+  items.sort((a,b)=>b.z-a.z);
+  for(const o of items){if(o.z>140)continue;const [x,y,s]=proj(o.lane,o.z);
+    if(o.type==='coin'){const r=Math.max(2,W*0.035*s);c.fillStyle='#ffd166';c.beginPath();c.arc(x,y-r*1.6,r,0,7);c.fill();c.strokeStyle='#fff3c4';c.lineWidth=Math.max(1,r*0.2);c.stroke();c.fillStyle='#a86b00';c.font=`700 ${Math.round(r*1.2)}px Sora`;c.textAlign='center';c.textBaseline='middle';c.fillText('⚛',x,y-r*1.6)}
+    else if(o.type==='wall'){const w=W*0.22*s,h=W*0.12*s;c.fillStyle='#ff4f6d';c.fillRect(x-w/2,y-h,w,h);c.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<4;k++){c.fillRect(x-w/2+k*w/4+2,y-h+h*0.35,w/8,h*0.3)}}
+    else if(o.type==='gate'){const w=W*0.22*s,h=W*0.26*s,col=LC[o.lane];c.fillStyle=col;c.globalAlpha=.9;c.fillRect(x-w/2,y-h,w*0.12,h);c.fillRect(x+w/2-w*0.12,y-h,w*0.12,h);c.fillRect(x-w/2,y-h,w,h*0.22);c.globalAlpha=.25;c.fillRect(x-w/2,y-h,w,h);c.globalAlpha=1;
+      c.fillStyle='#fff';c.font=`800 ${Math.max(10,Math.round(h*0.4))}px Sora`;c.textAlign='center';c.textBaseline='middle';c.fillText('ABC'[o.lane],x,y-h*0.55)}}
+  // pemain
+  const [x,y,s]=proj(R.px,0.2);const t=performance.now()/90,bob=Math.abs(Math.sin(t))*4;const sc=Math.min(1.1,W*0.0021*s);
+  c.save();c.translate(x,y-bob);c.scale(sc,sc);
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,bob/sc,18,5,0,0,7);c.fill();
+  c.fillStyle='#2b3566';const lg=Math.sin(t)*8;c.fillRect(-9,-20+0,7,20+lg*0.3);c.fillRect(2,-20,7,20-lg*0.3);
+  c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(-16,-50,32,32,8):c.rect(-16,-50,32,32);c.fill();
+  c.fillStyle='#3a2a22';c.beginPath();c.arc(0,-62,13,0,7);c.fill();c.fillStyle='#36b8ff';c.fillRect(-13,-66,26,7);
+  c.restore();
+  // efek teks
+  for(const f of R.fx){const [fx,fy]=proj(f.x,0.5);c.globalAlpha=Math.max(0,1-f.a/0.9);c.fillStyle=f.c;c.font=`800 ${f.big?26:18}px Sora`;c.textAlign='center';c.fillText(f.t,fx,fy-90-f.a*60);c.globalAlpha=1}
+  if(R.flash>0){c.fillStyle=`rgba(${R.fcol},${R.flash})`;c.fillRect(-20,-20,W+40,H+40)}
+  c.restore()}
+function runOver(){if(!R)return;const a=R;runStop();document.querySelectorAll('.rfb').forEach(e=>e.remove());const rec=a.score>(P.runBest||0);if(rec)P.runBest=a.score;
+  P.hist.unshift({d:Date.now(),m:'lari',s:a.score,p:a.total?Math.round(a.right/a.total*100):0});P.hist=P.hist.slice(0,30);save();
+  const miss=a.log.filter(x=>!x.ok);
+  $('#app').innerHTML=`<div class="dark"><div class="endbox"><p style="margin:0;opacity:.8">Lari selesai</p><div class="big">${a.score}</div><p class="lede">${rec?'🏆 Rekor baru! ':''}Rekor: ${P.runBest}</p>
+  <div class="kv"><div><b>${a.right}/${a.total}</b><span>gerbang benar</span></div><div><b>${a.coins}</b><span>koin ⚛</span></div><div><b>${Math.round(a.dist)} m</b><span>jarak</span></div></div>
+  ${miss.length?`<h3 style="text-align:left;margin-top:10px">Pelajari lagi (${miss.length})</h3>${miss.map(({q})=>{const ans=typeof q.a==='boolean'?(q.a?'Benar':'Salah'):q.o[q.a];return `<div class="miss"><div>${q.q}</div><p style="margin:6px 0 0"><b>Jawaban:</b> ${ans}</p>${q.ex?`<div style="opacity:.85;margin-top:4px">${q.ex}</div>`:''}</div>`}).join('')}`:''}
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn lite" id="rhm">Menu</button><button class="btn" id="rag">Lari lagi</button></div></div></div>`;
+  scrollTo(0,0);$('#rhm').onclick=home;$('#rag').onclick=()=>runStart(a.tv)}
 home();
 }
 </script></body></html>

@@ -4,7 +4,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const TOP=window.TOPICS, BANK=window.BANK;
 const KIND={pg:'Pilihan ganda',bs:'Benar/Salah',isi:'Isian singkat',essay:'Essay',kasus:'Studi kasus',hitung:'Hitungan multi-langkah',analisis:'Analisis & penerapan',lintas:'Lintas bab',pgk:'PG kompleks',cocok:'Mencocokkan',urut:'Mengurutkan',salah:'Mencari kesalahan',esaipanjang:'Essay panjang'};
 const CX=new Set(['kasus','hitung','analisis','lintas','pgk','cocok','urut','salah','esaipanjang']);
-const MODES={latihan:{n:'Latihan santai',d:'Pembahasan langsung, 5 nyawa'},ujian:{n:'Mode ujian',d:'Timer, dinilai di akhir'},review:{n:'Mode review',d:'Soal yang sering salah'},tantangan:{n:'Mode tantangan',d:'Khusus soal rumit, 3 nyawa'}};
+const MODES={latihan:{n:'Latihan santai',d:'Pembahasan langsung, 5 nyawa'},ujian:{n:'Mode ujian',d:'Timer, dinilai di akhir'},review:{n:'Mode review',d:'Soal yang sering salah'},tantangan:{n:'Mode tantangan',d:'Khusus soal rumit, 3 nyawa'},misi:{n:'Misi Lab',d:'',x:1}};
 const KEY='arenaUasFisika.v1';
 let P=load();
 function blank(){return {xp:0,best:{},stat:{},hist:[],mode:'latihan',examN:30,examMin:100}}
@@ -46,7 +46,7 @@ function examPick(pool,n){ // komposisi mirip UAS: >=50% soal rumit, tersebar to
   const take=(arr,lim)=>{for(const q of arr){if(out.length>=lim)break;if(out.includes(q))continue;const c=byT[q.t]||0;if(c>=Math.ceil(n/6))continue;byT[q.t]=c+1;out.push(q)}};
   take(cx,need);take(bs,n);take(cx,n);take(shuf(pool),n);
   return shuf(out).slice(0,n)}
-function start(mode,topics){
+function start(mode,topics){stopGames();if(mode==='misi'){startMisi(topics[0]);return}
   let pool=pickPool(mode,topics);
   if(!pool.length){toast(mode==='review'?'Belum ada soal yang pernah salah. Main latihan dulu!':'Tidak ada soal untuk pilihan ini.');return}
   let qs;
@@ -60,7 +60,7 @@ function prepOrder(q){const o={};if(q.o)o.o=shuf(q.o.map((_,i)=>i));if(q.ord)o.o
 function tick(){if(!G||G.mode!=='ujian')return;const left=Math.max(0,G.end-Date.now());const el=$('#tm');if(el)el.textContent=fmt(left);if(left<=0){clearInterval(timerId);toast('Waktu habis');finishExam()}}
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 // ---------- render question ----------
-function hud(){const c=G.qs.length,pct=Math.round(G.i/c*100);
+function hud(){if(G.mode==='misi')return misiHud();const c=G.qs.length,pct=Math.round(G.i/c*100);
   return `<div class="hud"><div class="wrap"><span class="it"><small>${esc(MODES[G.mode].n)}</small>${G.i+1}/${c}</span>
   ${G.mode==='ujian'?`<span class="it"><small>Sisa waktu</small><span id="tm">${fmt(G.end-Date.now())}</span></span>`:`<span class="it"><small>Poin</small>${G.score}</span><span class="it"><small>Streak</small>${G.streak}</span>${G.lives<99?`<span class="it hearts" aria-label="${G.lives} nyawa">${'♥'.repeat(G.lives)}</span>`:''}`}
   <button class="btn sm ghost" style="color:#fff;border-color:#fff" id="quit">Keluar</button></div><div class="prog"><i style="width:${pct}%"></i></div></div>`}
@@ -76,7 +76,7 @@ function body(q,o,pre){ // pre = id prefix
 function ordList(arr,pre){return arr.map((x,j)=>`<div class="ord" data-${pre}oi="${j}"><span>${x}</span><button aria-label="Naik" data-${pre}up="${j}">↑</button><button aria-label="Turun" data-${pre}dn="${j}">↓</button></div>`).join('')}
 function tags(q){return `<div class="tags"><span class="tag">${esc(topicName(q.t))}</span><span class="tag ${isCx(q)?'cx':''}">${esc(KIND[q.k])}</span><span class="tag">${'★'.repeat(q.d||2)}</span><span class="tag">${base(q)} poin</span></div>`}
 function renderQ(){
-  if(G.i>=G.qs.length){G.mode==='ujian'?finishExam():finish();return}
+  if(G.i>=G.qs.length){G.mode==='misi'?labReport():G.mode==='ujian'?finishExam():finish();return}
   const {q,ord:o}=G.qs[G.i];G.hint=false;G.cur=q.sub?q.sub.map(()=>null):null;
   let html=hud()+`<div class="band"><div class="qc pop" id="qc">${tags(q)}<div class="qt">${q.q}</div>`;
   if(q.sub)html+=q.sub.map((u,j)=>`<div class="sub"><div class="qt"><b>${String.fromCharCode(97+j)}.</b> ${u.q}</div>${body(u,o.sub[j],'s'+j)}</div>`).join('');
@@ -86,7 +86,7 @@ function renderQ(){
   if(G.mode==='ujian'&&G.ans[G.i]!=null)restore(G.ans[G.i]);
   bindQ(q,o)}
 function bindQ(q,o){
-  $('#quit').onclick=()=>dialog('Keluar dari permainan? Progres sesi ini tidak dihitung.','Keluar',()=>{clearInterval(timerId);G=null;home()});
+  $('#quit').onclick=()=>dialog('Keluar dari permainan? Progres sesi ini tidak dihitung.','Keluar',()=>{clearInterval(timerId);const m=G.mode;G=null;m==='misi'?labMap():home()});
   const hb=$('#hintb');if(hb)hb.onclick=()=>{G.hint=true;hb.disabled=true;$('#hintbox').innerHTML=`<div class="hint"><b>Petunjuk:</b> ${q.h}</div>`};
   $('#skip').onclick=()=>{if(G.mode==='ujian'){G.ans[G.i]=collect(q);G.i++;renderQ();return}
     if(G.i>=G.qs.length-1){toast('Ini soal terakhir. Jawab dulu, atau tekan Menyerah untuk melihat jawabannya.');return}
@@ -136,7 +136,7 @@ function explain(q){let h='';
 function grade(q,a,skipped){const f=skipped?0:check(q,a);applyResult(q,f,a);mark(q,a);
   const cls=f>=1?'ok':f>0?'mid':'no';const ttl=f>=1?pick(['Tepat!','Mantap!','Benar sekali!']):f>0?'Sebagian benar':'Belum tepat';
   $('#fb').innerHTML=`<div class="fb ${cls}"><h3>${ttl} ${G.last?`<small style="font:500 14px Inter">+${G.last} poin</small>`:''}</h3>${explain(q)}</div>`;
-  nextBtn()}
+  if(G.mode==='misi')misiSay(f);nextBtn()}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function applyResult(q,f,a){const s=statOf(q.id);s.last=Date.now();const good=f>=1||(q.kp&&!q.sub&&f>=0.75);if(good)s.r++;else s.w++;
   let pts=Math.round(base(q)*f*(G.hint?0.5:1));
@@ -184,15 +184,15 @@ function lattice(){const P3=(x,y,z)=>[150+x*110-z*55,190-y*110+z*45];const pts=[
   const atom=(c,r,f)=>{const [x,y]=P3(...c);return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity=".55"/>`};
   const all=[...pts.map(p=>[p,15,'#ffffff']),...faces.map(p=>[p,13,'#ff4f6d'])].sort((a,b)=>b[0][2]-a[0][2]);
   return `<svg class="lat" viewBox="0 0 300 300" role="img" aria-label="Sel satuan kubus pusat muka (FCC)"><ellipse cx="150" cy="268" rx="110" ry="14" fill="rgba(0,0,0,.18)"/><g stroke="rgba(255,255,255,.55)" stroke-width="2">${E.join('')}</g>${all.map(a=>atom(...a)).join('')}<text x="150" y="292" text-anchor="middle" fill="#dfe6ff" font-size="12" font-family="Inter">FCC: 8 × ⅛ + 6 × ½ = 4 atom per sel</text></svg>`}
-function home(){clearInterval(timerId);const L=lvl(P.xp),cur=P.xp-lvlXp(L),need=lvlXp(L+1)-lvlXp(L);
+function home(){clearInterval(timerId);stopGames();const L=lvl(P.xp),cur=P.xp-lvlXp(L),need=lvlXp(L+1)-lvlXp(L);
   const tried=Object.values(P.stat);const acc=tried.length?Math.round(tried.reduce((s,x)=>s+x.r,0)/Math.max(1,tried.reduce((s,x)=>s+x.r+x.w,0))*100):0;
   const wrongN=Object.values(P.stat).filter(s=>s.w>0).length;const best=Math.max(0,...Object.values(P.best));
   const prog=t=>{const qs=BANK.filter(q=>q.t===t.id);const seen=qs.filter(q=>P.stat[q.id]&&P.stat[q.id].r>0).length;return Math.round(seen/qs.length*100)};
   const cnt=t=>BANK.filter(q=>q.t===t.id).length,cxc=t=>BANK.filter(q=>q.t===t.id&&isCx(q)).length;
   $('#app').innerHTML=`<div class="hero band"><div class="wrap"><div><h1>Arena UAS Fisika</h1><p>${BANK.length} soal dari 17 file materi dan 3 UAS tahun lalu. Pilih mode, lalu pilih satu topik atau semua materi.</p>
   <div class="stats"><div class="stat"><b>Level ${L}</b><span>${P.xp} XP</span><div class="xpbar"><i style="width:${Math.min(100,cur/need*100)}%"></i></div></div><div class="stat"><b>${best}</b><span>Skor tertinggi</span></div><div class="stat"><b>${acc}%</b><span>Akurasi total</span></div><div class="stat"><b>${wrongN}</b><span>Soal untuk review</span></div></div></div>${lattice()}</div></div>
-  <div class="band"><div class="wrap"><h2>Mode</h2><p class="lede">Soal rumit bernilai 2× poin. Petunjuk memotong poin 50%. Soal yang salah muncul lagi beberapa soal kemudian.</p>
-  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${P.mode===k}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
+  <div class="band"><div class="wrap">${gameCards()}<p class="lede">Soal rumit bernilai 2× poin. Petunjuk memotong poin 50%. Soal yang salah muncul lagi beberapa soal kemudian.</p>
+  <div class="modes">${Object.entries(MODES).filter(([k,m])=>!m.x).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${P.mode===k}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
   <div class="cfg" id="cfg" ${P.mode==='ujian'?'':'hidden'}><label for="en">Jumlah soal</label><select id="en">${[20,30,40].map(n=>`<option ${P.examN==n?'selected':''}>${n}</option>`).join('')}</select><label for="em">Waktu</label><select id="em">${[[60,'60 menit'],[100,'100 menit (seperti UAS)'],[120,'120 menit']].map(([v,l])=>`<option value="${v}" ${P.examMin==v?'selected':''}>${l}</option>`).join('')}</select></div>
   <h2>Topik</h2><p class="lede">Garis biru = bagian soal yang sudah pernah kamu jawab benar.</p>
   <div class="topics"><button class="tp all" data-t="all"><span class="n">∑</span><span><span class="tt">Semua Materi (Mode UAS)</span><br><span class="mm">${BANK.length} soal · ${BANK.filter(isCx).length} soal rumit</span></span></button>
@@ -201,9 +201,8 @@ function home(){clearInterval(timerId);const L=lvl(P.xp),cur=P.xp-lvlXp(L),need=
   document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{P.mode=b.dataset.mode;save();document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cfg').hidden=P.mode!=='ujian'});
   $('#en').onchange=e=>{P.examN=+e.target.value;save()};$('#em').onchange=e=>{P.examMin=+e.target.value;save()};
   document.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{const t=b.dataset.t;start(P.mode,t==='all'?TOP.map(x=>x.id):[+t])});
-  $('#reset').onclick=()=>dialog('Hapus semua progres, XP, skor tertinggi, dan catatan soal salah? Ini tidak bisa dibatalkan.','Reset',()=>{P=blank();save();home();toast('Progres direset')})}
+  bindGameCards();$('#reset').onclick=()=>dialog('Hapus semua progres, XP, skor tertinggi, dan catatan soal salah? Ini tidak bisa dibatalkan.','Reset',()=>{P=blank();save();home();toast('Progres direset')})}
 function dialog(msg,okl,ok){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="box" role="dialog" aria-modal="true"><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="dn">Batal</button><button class="btn" id="dy">${esc(okl)}</button></div></div>`;document.body.appendChild(d);d.querySelector('#dn').onclick=()=>d.remove();d.querySelector('#dy').onclick=()=>{d.remove();ok()};d.querySelector('#dy').focus()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 window.__check=check;window.__parseNum=parseNum;
-home();
-}
+
